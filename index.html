@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مرجع النحو · ثانوية عامة 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --bg-light: #fbfbf9;
+      --paper: #ffffff;
+      --ink: #1e2535;
+      --primary: #2563eb;
+      --primary-light: #3b82f6;
+      --accent-gold: #f59e0b;
+      --soft-border: #d1d9f0;
+      --muted: #4b5a8a;
+      --glass-bg: rgba(255,255,255,0.65);
+      --dark-bg: #0a0e1a;
+      --dark-paper: #111827;
+      --dark-ink: #e2e8f8;
+      --neon-1: #2563eb;
+      --neon-2: #f59e0b;
+      --neon-3: #a78bfa;
+    }
+    body {
+      background: var(--bg-light);
+      color: var(--ink);
+      font-family: 'Cairo', sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
+    }
+    body.dark {
+      --bg-light: #0a0e1a;
+      --paper: #111827;
+      --ink: #e2e8f8;
+      --soft-border: #1e2a4a;
+      --muted: #7b8db0;
+      --glass-bg: rgba(17,24,39,0.7);
+    }
+    h1,h2,h3,h4 { font-family: 'Tajawal', sans-serif; }
+
+    /* ========== Custom Header ========== */
+     .custom-header {
+      background-color: #1ED6B1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 20px;
+      box-sizing: border-box;
+      flex-wrap: nowrap; /* غيرتها لـ nowrap عشان يفضلوا في صف واحد */
+      gap: 12px;
+    }
+    .image-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .rotating-img {
+      width: 90px; 
+      height: 90px;
+      border-radius: 50%;
+      background: #1e2a4a;
+      object-fit: cover; /* لضمان عدم تشوه الصورة داخل الدائرة */
+      border: 2px solid #00fbff;
+      box-shadow: 0 0 15px #00fbff;
+      animation: spin 10s linear infinite;
+      cursor: pointer;
+    }
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    .animated-text {
+      background: linear-gradient(to right,#00fbff,#FF0000,#108007,#ffff00,#00fbff);
+      background-size: 300% auto;
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; font-weight: bold; display: inline-block;
+      animation: flow-colors 4s linear infinite;
+      font-family: sans-serif; /* اختياري لتحسين شكل الخط */
+    }
+    @keyframes flow-colors { 0%{background-position:0% center} 100%{background-position:300% center} }
+
+
+    /* ========== Brand Bar ========== */
+    .brand-bar {
+      width: 100%;
+      background: #1ED6B1;
+      padding: 16px 20px 12px;
+      text-align: center;
+      border-bottom: 1px solid rgba(59,130,246,0.25);
+    }
+    .brand-name {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(26px,7vw,54px);
+      font-weight: 900;
+      letter-spacing: 8px;
+      display: inline-block;
+      background: linear-gradient(90deg,#2563eb,#3b82f6,#f59e0b,#a78bfa,#2563eb);
+      background-size: 300% auto;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: brandShine 4s linear infinite;
+    }
+    .brand-line {
+      height: 2px;
+      background: linear-gradient(90deg,transparent,#f59e0b,#3b82f6,#a78bfa,transparent);
+      margin-top: 10px;
+      animation: lineGlow 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes brandShine { 0%{background-position:0% center} 100%{background-position:300% center} }
+    @keyframes lineGlow { from{opacity:0.4} to{opacity:1} }
+
+    /* ========== Cover ========== */
+    .cover {
+      min-height: 85vh;
+      background: linear-gradient(145deg,#080c2a 0%,#0a1e3a 60%,#0d0a1e 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 60px 20px;
+      box-shadow: inset 0 -80px 80px -40px rgba(0,0,0,0.5);
+    }
+    .cover-grid {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 30% 40%,rgba(37,99,235,0.12) 0%,transparent 30%),
+        radial-gradient(circle at 80% 70%,rgba(167,139,250,0.10) 0%,transparent 40%),
+        radial-gradient(circle at 60% 20%,rgba(245,158,11,0.08) 0%,transparent 25%);
+    }
+    .cover-badge {
+      border: 1px solid rgba(245,158,11,0.6);
+      padding: 6px 22px; font-size: 13px; letter-spacing: 3px;
+      color: var(--accent-gold); margin-bottom: 30px; font-weight: 600;
+      background: rgba(0,0,0,0.2); backdrop-filter: blur(4px); border-radius: 40px;
+    }
+    .cover-title {
+      font-size: clamp(60px,13vw,110px);
+      font-weight: 900; color: #fff; line-height: 1.1; text-align: center;
+    }
+    .cover-title .blue  { color: #60a5fa; }
+    .cover-title .purple{ color: #a78bfa; }
+    .cover-title .gold  { color: #fbbf24; }
+    .cover-title .small {
+      font-size: clamp(16px,3vw,26px); font-weight: 300;
+      color: rgba(255,255,255,0.55); display: block;
+      letter-spacing: 2px; margin-top: 15px;
+    }
+
+    /* ========== Top Bar ========== */
+    .top-bar {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between;
+      background: #1ED6B1;
+      backdrop-filter: blur(12px);
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--soft-border);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .search-wrapper { display: flex; gap: 8px; flex: 2 1 280px; }
+    #searchInput {
+      flex: 1; padding: 10px 18px;
+      border: 2px solid var(--soft-border); border-radius: 60px;
+      font-family: 'Cairo', sans-serif; font-size: 15px;
+      background: var(--paper); color: var(--ink);
+    }
+    #searchInput:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(37,99,235,0.2); }
+    #searchBtn {
+      background: var(--primary); color: white; border: none; border-radius: 60px;
+      padding: 0 22px; font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.2s;
+    }
+    #searchBtn:hover { background: #1d4ed8; transform: scale(0.97); }
+    .dark-toggle {
+      background: var(--primary-light); color: white; border: none; border-radius: 60px;
+      padding: 8px 20px; font-weight: 700; font-size: 14px; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; margin-right: 12px;
+    }
+    .dark-toggle:hover { background: #2563eb; transform: scale(0.97); }
+    .search-results {
+      max-height: 250px; overflow-y: auto; background: var(--paper);
+      border-radius: 24px; margin-top: 8px; padding: 8px;
+      box-shadow: 0 15px 30px -10px rgba(0,0,0,0.1);
+      list-style: none; display: none; position: absolute; width: 100%; z-index: 60;
+    }
+    .search-results li { padding: 10px 16px; border-radius: 40px; cursor: pointer; }
+    .search-results li:hover { background: var(--primary-light); color: white; }
+
+    /* ========== Progress Bar ========== */
+    .progress-container { width: 100%; height: 5px; background: var(--soft-border); }
+    .progress-bar {
+      height: 5px;
+      background: linear-gradient(90deg,var(--primary),var(--accent-gold),#a78bfa);
+      width: 0%; transition: width 0.1s;
+    }
+
+    /* ========== TOC ========== */
+    .toc-wrap { background: var(--dark-bg); padding: 30px 20px; }
+    .toc-title { color: var(--accent-gold); font-weight: 700; letter-spacing: 4px; margin-bottom: 20px; font-size: 18px; text-align: center; }
+    .cards-gallery { display: flex; flex-wrap: wrap; gap: 15px 25px; list-style: none; max-width: 1100px; margin: 0 auto; justify-content: center; }
+    .cards-gallery a {
+      color: #b0c4d9; text-decoration: none; font-size: 16px; font-weight: 600;
+      padding: 10px 20px; border-radius: 60px;
+      background: rgba(255,255,255,0.05); border: 1.5px solid transparent;
+      display: inline-flex; align-items: center; gap: 10px;
+      backdrop-filter: blur(4px); position: relative; overflow: hidden;
+    }
+    .cards-gallery a::before {
+      content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+      background: linear-gradient(45deg,var(--neon-1),var(--neon-2),var(--neon-3),var(--neon-1));
+      background-size: 300% 300%; border-radius: 60px; z-index: -1; opacity: 0; transition: opacity 0.3s;
+      animation: neonMove 3s linear infinite;
+    }
+    .cards-gallery a:hover::before { opacity: 1; }
+    .cards-gallery a:hover { color: white; transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 20px -5px rgba(0,0,0,0.3); }
+    @keyframes neonMove { 0%{background-position:0% 0%} 50%{background-position:100% 100%} 100%{background-position:0% 0%} }
+
+    /* ========== Container / Chapter ========== */
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+    .chapter { padding: 70px 0 40px; border-bottom: 1px solid var(--soft-border); }
+    .chapter-header { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; }
+    .chapter-icon {
+      font-size: 48px; background: var(--glass-bg); width: 80px; height: 80px;
+      border-radius: 30px; display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(8px); border: 1px solid var(--soft-border);
+      transition: all 0.4s; animation: softPulse 3s infinite; position: relative;
+    }
+    .chapter-icon::before {
+      content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
+      background: linear-gradient(45deg,var(--neon-1),var(--neon-2),var(--neon-3));
+      background-size: 200% 200%; border-radius: 33px; z-index: -1; opacity: 0; transition: opacity 0.3s;
+      animation: neonMove 3s linear infinite;
+    }
+    .chapter-icon:hover::before { opacity: 1; }
+    .chapter-icon:hover { transform: rotate(5deg) scale(1.1); border-color: transparent; }
+    @keyframes softPulse { 0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,0.2)} 50%{box-shadow:0 0 0 12px rgba(37,99,235,0)} }
+    .chapter-title { font-size: 38px; font-weight: 800; }
+
+    /* ========== Bio Grid / Cards ========== */
+    .bio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0; }
+    .bio-card {
+      background: var(--paper); color: var(--ink); border-radius: 32px; padding: 24px;
+      border: 1px solid var(--soft-border); backdrop-filter: blur(8px);
+      position: relative; transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .bio-card:hover { transform: translateY(-6px); box-shadow: 0 25px 30px -12px rgba(0,0,0,0.15); }
+    .bio-card::before {
+      content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
+      background: linear-gradient(45deg,var(--neon-1),var(--neon-2),var(--neon-3),var(--neon-1));
+      background-size: 300% 300%; border-radius: 35px; z-index: -1; opacity: 0; transition: opacity 0.4s;
+      animation: neonMove 3s linear infinite;
+    }
+    .bio-card:hover::before { opacity: 1; }
+    .bio-card h4 { margin-bottom: 10px; color: var(--primary); }
+    .bio-card ul { padding-right: 18px; }
+    .bio-card li { margin-bottom: 6px; }
+
+    .pullquote {
+      border-right: 8px solid var(--primary); padding: 18px 30px; margin: 35px 0;
+      background: rgba(37,99,235,0.06); border-radius: 0 60px 60px 0;
+      font-weight: 600; font-size: 18px;
+    }
+
+    .table-bio { width: 100%; border-collapse: collapse; margin: 30px 0; background: var(--paper); border-radius: 24px; overflow: hidden; }
+    .table-bio th { background: var(--primary); color: white; padding: 16px 18px; text-align: right; }
+    .table-bio td { padding: 14px 18px; border-bottom: 1px solid var(--soft-border); }
+    .table-bio tr:last-child td { border-bottom: none; }
+
+    /* ========== Quiz Section ========== */
+    .quiz-section {
+      background: var(--paper); border-radius: 40px; padding: 28px 30px; margin: 40px 0;
+      border: 1px solid var(--soft-border); box-shadow: 0 15px 25px -10px rgba(0,0,0,0.05);
+    }
+    .quiz-question { font-weight: 700; margin: 20px 0 10px; }
+    .quiz-options label {
+      display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+      background: var(--bg-light); border-radius: 60px; margin-bottom: 8px;
+      cursor: pointer; transition: 0.2s; border: 1px solid var(--soft-border);
+    }
+    .quiz-options label:hover { background: var(--primary-light); color: white; transform: translateX(-6px); }
+    .quiz-feedback { margin-top: 15px; font-weight: 600; color: var(--primary); font-size: 18px; }
+
+    /* ========== Ztona Box ========== */
+    .ztona-box {
+      background: linear-gradient(135deg,rgba(245,158,11,0.08),rgba(167,139,250,0.08));
+      padding: 24px 30px; border-radius: 40px; margin: 30px 0;
+      border-right: 6px solid var(--accent-gold); position: relative; line-height: 2.1;
+    }
+    .ztona-box::before {
+      content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
+      background: linear-gradient(45deg,var(--neon-1),var(--neon-2),var(--neon-3));
+      background-size: 200% 200%; border-radius: 43px; z-index: -1; opacity: 0.5;
+      animation: neonMove 3s linear infinite;
+    }
+
+    /* ========== Formula Box ========== */
+    .formula-box {
+      background: linear-gradient(135deg,#080c2a,#0a1e3a);
+      color: #e2e8ff; padding: 24px 30px; border-radius: 24px; margin: 20px 0;
+      text-align: center; font-size: 22px; font-weight: 700; letter-spacing: 2px;
+      border: 1px solid rgba(59,130,246,0.3);
+      box-shadow: 0 0 30px rgba(37,99,235,0.1);
+    }
+
+    /* ========== Example Box (جديد للنحو) ========== */
+    .example-box {
+      background: linear-gradient(135deg,rgba(16,185,129,0.08),rgba(52,211,153,0.05));
+      border: 1px solid rgba(16,185,129,0.35);
+      border-right: 6px solid #10b981;
+      border-radius: 20px; padding: 18px 24px; margin: 16px 0;
+      font-size: 16px; line-height: 2;
+    }
+    .example-box .ex-title {
+      color: #10b981; font-weight: 800; font-size: 14px;
+      letter-spacing: 2px; margin-bottom: 8px; display: block;
+    }
+    .ex-word { color: #fbbf24; font-weight: 800; }
+    .ex-rule { color: #a78bfa; font-weight: 700; }
+    .ex-note { color: var(--muted); font-size: 14px; margin-top: 6px; display: block; }
+
+    /* ========== Rule Box (جديد للنحو) ========== */
+    .rule-highlight {
+      background: rgba(37,99,235,0.07);
+      border: 1.5px dashed var(--primary);
+      border-radius: 16px; padding: 16px 22px; margin: 16px 0;
+      font-size: 16px; line-height: 1.9;
+    }
+    .rule-highlight strong { color: var(--primary); }
+
+    /* ========== Footer ========== */
+    .footer-main { background: #050810; border-top: 3px solid var(--accent-gold); padding: 48px 24px 28px; margin-top: 40px; }
+    .footer-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+    .footer-brand-name {
+      font-family: 'Cairo', sans-serif; font-size: 42px; font-weight: 900; letter-spacing: 6px;
+      background: linear-gradient(90deg,#60a5fa,#fbbf24,#a78bfa,#60a5fa);
+      background-size: 300% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: brandShine 4s linear infinite; display: inline-block;
+    }
+    .footer-tagline { color: #7f8fb0; margin-bottom: 20px; }
+    .footer-divider { height: 1px; background: linear-gradient(90deg,transparent,#60a5fa,transparent); margin: 28px 0; }
+    .footer-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+    .footer-btn {
+      background: #111827; color: white; padding: 12px 28px; border-radius: 60px;
+      text-decoration: none; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 10px; transition: 0.3s; border: 1px solid transparent;
+    }
+    .footer-btn:hover { background: var(--primary); transform: translateY(-4px) scale(1.02); border-color: var(--accent-gold); }
+    .footer-copy { color: #a0aec0; margin-top: 30px; font-size: 14px; }
+
+    /* ========== Responsive ========== */
+    @media (max-width: 640px) {
+      .bio-grid { grid-template-columns: 1fr; }
+      .chapter-title { font-size: 26px; }
+      .cover-title { font-size: clamp(40px,12vw,72px); }
+      .quiz-section { padding: 20px 16px; }
+      .ztona-box { padding: 18px 20px; }
+      .top-bar { padding: 10px 14px; }
+      .dark-toggle { padding: 8px 14px; font-size: 13px; }
+      .table-bio { font-size: 14px; }
+      .table-bio th, .table-bio td { padding: 10px 12px; }
+      .formula-box { font-size: 16px; padding: 16px 18px; }
+      .custom-header { justify-content: center; }
+    }
+    @media (max-width: 480px) {
+      .chapter-header { flex-direction: column; align-items: flex-start; }
+      .chapter-icon { width: 60px; height: 60px; font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== Custom Header ===== -->
+<div class="custom-header">
+  <div class="image-group">
+    <img src="https://files.catbox.moe/vhspzu.jpg" alt="Right Image" class="rotating-img">
+    <span class="animated-text">𝑰 𝒂m ​『 Ḷ.Ö.Ṛ.Ḋ 』</span>
+  </div>
+
+  <div style="text-align:center;">
+    <h2 class="animated-text">『 ÄḶ.ḊЁḶṚ 』</h2>
+    <h2 class="animated-text" style="display:block;">&</h2>
+    <h2 class="animated-text">『 Ḷ.Ö.Ṛ.Ḋ 』</h2>
+  </div>
+
+  <div class="image-group">
+    <img src="https://files.catbox.moe/ishu2f.jpg" alt="Left Image" class="rotating-img">
+    <span class="animated-text">𝑰 𝒂𝒎 『 ÄḶ.ḊЁḶṚ 』</span>
+  </div>
+</div>
+
+<audio id="sound1" src="https://files.catbox.moe/q48v62.aac"></audio>
+<audio id="sound2" src="https://files.catbox.moe/q48v62.aac"></audio>
+
+
+<!-- ===== Cover ===== -->
+<div class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-badge">📚 مَرجَعُ النَّحو · ثانوية عامة 2026</div>
+  <h1 class="cover-title">
+    <span class="blue">النَّحـــو</span>
+    <hr style="border-color:rgba(255,255,255,0.1);margin:12px 0;">
+    <span class="purple">Arabic Grammar</span>
+    <span class="small">
+      المشتقات والمصادر
+      · النواسخ ولا النافية
+      · المنصوبات
+      · الممنوع من الصرف
+      · التوابع
+    </span>
+  </h1>
+</div>
+
+<!-- ===== Top Bar ===== -->
+<div class="top-bar">
+  <div style="display:flex;flex:1;align-items:center;gap:10px;flex-wrap:wrap;">
+    <div style="position:relative;flex:3;">
+      <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="ابحث... (اسم فاعل، مفعول، إنّ، الممنوع من الصرف...)" />
+        <button id="searchBtn">🔍 بحث</button>
+      </div>
+      <ul class="search-results" id="searchResults"></ul>
+    </div>
+    <button class="dark-toggle" id="darkModeToggle">🌙 وضع ليلي</button>
+  </div>
+</div>
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+<!-- ===== TOC ===== -->
+<div class="toc-wrap">
+  <div class="container">
+    <div class="toc-title">📃 فهرس الوحدات</div>
+    <ul class="cards-gallery">
+      <li><a href="#ch-mashdaqat" style="border-left:6px solid #fbbf24;">🔤 الوحدة الأولى – الأبنية والمشتقات</a></li>
+      <li><a href="#ch-jomlah" style="border-left:6px solid #a78bfa;">📝 الوحدة الثانية – الجملة الاسمية والنواسخ</a></li>
+      <li><a href="#ch-mansob" style="border-left:6px solid #60a5fa;">🎯 الوحدة الثالثة – المنصوبات</a></li>
+      <li><a href="#ch-modal" style="border-left:6px solid #34d399;">⚡ الوحدة الرابعة – إعراب المضارع</a></li>
+      <li><a href="#ch-mamno3" style="border-left:6px solid #f87171;">🚫 الوحدة الخامسة – الممنوع من الصرف</a></li>
+      <li><a href="#ch-tawabe3" style="border-left:6px solid #fb923c;">🔗 الوحدة السادسة – التوابع</a></li>
+      <li><a href="#ch-nawasikh">🔄 أفعال المقاربة والرجاء والشروع</a></li>
+      <li><a href="#ch-ikhtisas">🎯 أسلوب الاختصاص وحذف النداء</a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="container">
+  <!-- بداية الملاحق الجديدة -->
+<section id="ch-nawasikh" class="chapter" style="scroll-margin-top: 100px;">
+  <div class="chapter-header"><div class="chapter-icon">🔄</div><h2 class="chapter-title" style="color:#34d399;">ملحق · أفعال المقاربة والرجاء والشروع</h2></div>
+  <div class="rule-highlight"><strong>القاعدة:</strong> ترفع الاسم وتنصب الخبر (فعل مضارع).</div>
+  <div class="bio-grid"><div class="bio-card"><h4>⚡ المقاربة (كاد، أوشك، كرب)</h4><p>مثال: <span class="ex-word">كادَ المطرُ</span> <span class="ex-rule">يَنزِلُ</span></p></div><div class="bio-card"><h4>💚 الرجاء (عسى، حرى، اخلولق)</h4><p>مثال: <span class="ex-word">عسَى اللهُ</span> <span class="ex-rule">يَرحَمَنا</span></p></div></div>
+  <div class="example-box"><span class="ex-title">✦ الشروع</span> بدأ، شرع، أخذ، جعل، هبَّ، طفق ← <span class="ex-word">شرعَ الطالبُ</span> <span class="ex-rule">يَكتُبُ</span></div>
+  <div class="ztona-box"><strong>📝 الخلاصة:</strong> كلها زي "كان" بالضبط: ترفع الاسم (الطالبُ) وتنصب الخبر المضارع (يكتبُ)</div>
+</section>
+<section id="ch-ikhtisas" class="chapter" style="scroll-margin-top: 100px;">
+  <div class="chapter-header"><div class="chapter-icon">🎯</div><h2 class="chapter-title" style="color:#f59e0b;">ملحق · أسلوب الاختصاص وحذف النداء</h2></div>
+  <div class="rule-highlight"><strong>الاختصاص:</strong> بعد ضمير متكلم أو خطاب ← منصوب وجوبًا.<br>مثال: <span class="ex-word">نحنُ – معشرَ العربِ – نُكرِمُ</span> ← <span class="ex-rule">معشرَ</span> منصوب.</div>
+  <div class="rule-highlight"><strong>حذف النداء:</strong> تحذف الأداة ويُعرب المنادى كما هو.<br>مثال: <span class="ex-word">محمدُ</span> أقبل ← أصلها <span class="ex-rule">يا محمدُ</span></div>
+  <div class="ztona-box"><strong>🎯 زتونة سريعة:</strong> الاختصاص = نحن + اسم منصوب. حذف النداء = المنادى زي ما هو من غير يا</div>
+</section>
+<!-- نهاية الملاحق الجديدة -->
+
+<!-- =========================================================== -->
+<!-- CHAPTER 1: الأبنية والمشتقات                               -->
+<!-- =========================================================== -->
+<section class="chapter" id="ch-mashdaqat">
+  <div class="chapter-header">
+    <div class="chapter-icon">🔤</div>
+    <h2 class="chapter-title" style="color:#fbbf24;">الوحدة الأولى · الأبنية والمشتقات</h2>
+  </div>
+
+  <div class="pullquote">
+    🔤 المشتقات هي أسماء مشتقة من الفعل تحمل معناه وتختلف في دلالتها. هي ركيزة أسئلة الاستخراج في الامتحان — تعلّم الوزن وستُعرف المشتق فوراً.
+  </div>
+
+  <!-- ========== اسم الفاعل ========== -->
+  <h3>📌 أولاً: اسم الفاعل</h3>
+
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong><br>
+    • من الفعل <strong>الثلاثي</strong>: على وزن <strong>فَاعِل</strong><br>
+    • من الفعل <strong>غير الثلاثي</strong>: من المضارع بإبدال حرف المضارعة <strong>ميمًا مضمومة</strong> وكسر ما قبل الآخر
+  </div>
+
+  <div class="example-box">
+    <span class="ex-title">✦ أمثلة – من الثلاثي (فاعِل)</span>
+    <span class="ex-word">كَتَبَ</span> ← <span class="ex-rule">كاتِب</span> &nbsp;|&nbsp;
+    <span class="ex-word">قَرَأَ</span> ← <span class="ex-rule">قارِئ</span> &nbsp;|&nbsp;
+    <span class="ex-word">جَلَسَ</span> ← <span class="ex-rule">جالِس</span> &nbsp;|&nbsp;
+    <span class="ex-word">نَصَرَ</span> ← <span class="ex-rule">ناصِر</span>
+    <span class="ex-note">الوزن: فاعِل — بألف بعد الفاء وكسر العين</span>
+  </div>
+
+  <div class="example-box">
+    <span class="ex-title">✦ أمثلة – من غير الثلاثي (ميم مضموم + كسر ما قبل الآخر)</span>
+    <span class="ex-word">تعلَّمَ</span> (يَتعلَّم) ← <span class="ex-rule">مُتعلِّم</span> &nbsp;|&nbsp;
+    <span class="ex-word">استخرجَ</span> (يَستخرج) ← <span class="ex-rule">مُستخرِج</span><br>
+    <span class="ex-word">انطلقَ</span> (يَنطلق) ← <span class="ex-rule">مُنطلِق</span> &nbsp;|&nbsp;
+    <span class="ex-word">أكرمَ</span> (يُكرم) ← <span class="ex-rule">مُكرِم</span>
+    <span class="ex-note">الطريقة: خذ المضارع، أبدل حرف المضارعة (ي/ت/ن/أ) بميم مضمومة، ثم اكسر ما قبل الآخر</span>
+  </div>
+
+  <!-- ========== صيغ المبالغة ========== -->
+  <h3>📌 ثانياً: صيغ المبالغة</h3>
+
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong> صيغ المبالغة تدل على المبالغة في الاتصاف بالصفة. أوزانها الخمسة الأساسية:<br>
+    <strong>فَعَّال / مِفعال / فَعول / فَعيل / فَعِل</strong>
+  </div>
+
+  <table class="table-bio">
+    <tr><th>الوزن</th><th>المثال</th><th>المعنى</th></tr>
+    <tr><td><strong>فَعَّال</strong></td><td>كَذَّاب، غَفَّار، رَزَّاق</td><td>مبالغة في الكذب / المغفرة / الرزق</td></tr>
+    <tr><td><strong>مِفعال</strong></td><td>مِقدام، مِعطاء، مِهذار</td><td>كثير الإقدام / العطاء / الثرثرة</td></tr>
+    <tr><td><strong>فَعول</strong></td><td>صَبور، شَكور، غَفور</td><td>كثير الصبر / الشكر / المغفرة</td></tr>
+    <tr><td><strong>فَعيل</strong></td><td>رَحيم، حَكيم، عَليم</td><td>كثير الرحمة / الحكمة / العلم</td></tr>
+    <tr><td><strong>فَعِل</strong></td><td>حَذِر، فَطِن، يَقِظ</td><td>دائم الحذر / الفطنة / اليقظة</td></tr>
+  </table>
+
+  <div class="example-box">
+    <span class="ex-title">✦ تمييز صيغة المبالغة عن اسم الفاعل</span>
+    <span class="ex-word">ضارِب</span> ← اسم فاعل (ضرب مرة أو مرتين) &nbsp;&nbsp;|&nbsp;&nbsp;
+    <span class="ex-rule">ضَرَّاب</span> ← صيغة مبالغة (يضرب كثيرًا جدًا)<br>
+    <span class="ex-note">الفارق: صيغة المبالغة تحمل معنى التكثير والمبالغة في الصفة</span>
+  </div>
+
+  <!-- ========== اسم المفعول ========== -->
+  <h3>📌 ثالثاً: اسم المفعول</h3>
+
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong><br>
+    • من الثلاثي: على وزن <strong>مَفعول</strong><br>
+    • من غير الثلاثي: مثل اسم الفاعل تمامًا لكن <strong>بفتح ما قبل الآخر</strong> بدلًا من كسره
+  </div>
+
+  <div class="example-box">
+    <span class="ex-title">✦ أمثلة مقارنة: اسم الفاعل مقابل اسم المفعول</span>
+    <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:15px;">
+      <tr style="background:rgba(37,99,235,0.1);">
+        <th style="padding:8px;text-align:right;">الفعل</th>
+        <th style="padding:8px;text-align:right;">اسم الفاعل (كسر قبل الآخر)</th>
+        <th style="padding:8px;text-align:right;">اسم المفعول (فتح قبل الآخر)</th>
+      </tr>
+      <tr><td style="padding:8px;">كَتَبَ</td><td style="padding:8px;color:#3b82f6;">كاتِب</td><td style="padding:8px;color:#10b981;">مَكتوب</td></tr>
+      <tr><td style="padding:8px;">أكرمَ</td><td style="padding:8px;color:#3b82f6;">مُكرِم</td><td style="padding:8px;color:#10b981;">مُكرَم</td></tr>
+      <tr><td style="padding:8px;">استخرجَ</td><td style="padding:8px;color:#3b82f6;">مُستخرِج</td><td style="padding:8px;color:#10b981;">مُستخرَج</td></tr>
+      <tr><td style="padding:8px;">تعلَّمَ</td><td style="padding:8px;color:#3b82f6;">مُتعلِّم</td><td style="padding:8px;color:#10b981;">مُتعلَّم</td></tr>
+    </table>
+    <span class="ex-note">الفارق الوحيد: الكسرة (اسم فاعل) ← الفتحة (اسم مفعول) في الحرف قبل الأخير</span>
+  </div>
+
+  <!-- ========== اسم التفضيل ========== -->
+  <h3>📌 رابعاً: اسم التفضيل</h3>
+
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong> وزنه <strong>أَفعَل</strong> للمذكر و<strong>فُعلى</strong> للمؤنث — يفيد التفضيل والمقارنة بين شيئين<br>
+    <strong>شروط الاشتقاق المباشر:</strong> ثلاثي + مثبت + متصرف + تام + قابل للتفاوت + غير دال على لون أو عيب جسدي
+  </div>
+
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>📋 أمثلة على أفعَل / فُعلى</h4>
+      <ul>
+        <li><span class="ex-word">كَبُرَ</span> ← <span class="ex-rule">أَكبر / كُبرى</span></li>
+        <li><span class="ex-word">حَسُنَ</span> ← <span class="ex-rule">أَحسن / حُسنى</span></li>
+        <li><span class="ex-word">قَرُبَ</span> ← <span class="ex-rule">أَقرب / قُربى</span></li>
+        <li><span class="ex-word">جَمُلَ</span> ← <span class="ex-rule">أَجمل / جُملى</span></li>
+        <li><span class="ex-word">عَظُمَ</span> ← <span class="ex-rule">أَعظم / عُظمى</span></li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>⚠️ حالات لا يُشتق مباشرة</h4>
+      <p>إذا كان الفعل غير ثلاثي أو دالاً على لون/عيب، نأتي بمصدره ونضعه بعد «أشد / أكثر»:</p>
+      <ul>
+        <li>اطمأنّ ← <span class="ex-rule">أشد اطمئناناً</span></li>
+        <li>احمرّ ← <span class="ex-rule">أشد احمراراً</span></li>
+        <li>ابيضّ ← <span class="ex-rule">أشد ابيضاضاً</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ========== المصادر ========== -->
+  <h3>📌 خامساً: المصادر (أنواعها)</h3>
+
+  <table class="table-bio">
+    <tr><th>النوع</th><th>التعريف</th><th>الوزن</th><th>أمثلة</th></tr>
+    <tr>
+      <td><strong>المصدر الصريح</strong></td>
+      <td>يدل على الحدث مجردًا</td>
+      <td>أوزان متعددة</td>
+      <td>كِتابةً، ضَربًا، فَهمًا، قِراءةً</td>
+    </tr>
+    <tr>
+      <td><strong>المصدر الميمي</strong></td>
+      <td>يبدأ بميم زائدة</td>
+      <td>مَفعَل / مَفعِل</td>
+      <td>مَضرَب، مَكتَب، مَذهَب، مَوعِد</td>
+    </tr>
+    <tr>
+      <td><strong>المصدر الصناعي</strong></td>
+      <td>اسم + ياء مشددة + تاء تأنيث</td>
+      <td>اسم + ية</td>
+      <td>حُرِّية، إنسانِيَّة، وطنِيَّة، مادِيَّة</td>
+    </tr>
+    <tr>
+      <td><strong>المصدر المؤول</strong></td>
+      <td>أن/ما/أنّ + فعل → يُؤوَّل بمصدر</td>
+      <td>حرف + فعل</td>
+      <td>أن تدرسَ = الدراسةُ | ما تصنعُ = صُنعُك</td>
+    </tr>
+    <tr>
+      <td><strong>اسم المرة</strong></td>
+      <td>حدوث الفعل مرة واحدة</td>
+      <td><strong>فَعلة</strong> (فتح الفاء)</td>
+      <td>ضَربة، أَكلة، نَظرة، قَفزة</td>
+    </tr>
+    <tr>
+      <td><strong>اسم الهيئة</strong></td>
+      <td>الحالة والهيئة التي وقع بها الفعل</td>
+      <td><strong>فِعلة</strong> (كسر الفاء)</td>
+      <td>جِلسة، رِكبة، وَقفة، مِشية</td>
+    </tr>
+  </table>
+
+  <div class="example-box">
+    <span class="ex-title">✦ الفرق التطبيقي بين اسم المرة واسم الهيئة</span>
+    «ضَربتُهُ <span class="ex-word">ضَربةً</span>» = ضربتُه <span class="ex-rule">مرةً واحدةً</span> (اسم مرة — بفتح الفاء)<br>
+    «جلستُ <span class="ex-word">جِلسةَ</span> العلماء» = جلستُ <span class="ex-rule">بهيئة وطريقة</span> العلماء (اسم هيئة — بكسر الفاء)<br>
+    <span class="ex-note">الفارق: حركة الفاء — فتح = مرة واحدة | كسر = طريقة وهيئة</span>
+  </div>
+
+  <!-- ========== الأسماء المعتلة ========== -->
+  <h3>📌 سادساً: الأسماء المعتلة الآخر</h3>
+
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>📝 الاسم المقصور</h4>
+      <p>آخره ألف لازمة (مقصورة). <strong>تُقدَّر</strong> عليه حركات الرفع والجر، وتظهر الفتحة في النصب.</p>
+      <div class="example-box" style="margin:10px 0;">
+        <span class="ex-title">أمثلة</span>
+        جاءَ <span class="ex-word">الفتى</span> (فاعل مرفوع بضمة مقدرة)<br>
+        رأيتُ <span class="ex-word">الفتَى</span> (مفعول منصوب بالفتحة المقدرة)<br>
+        مررتُ بـ<span class="ex-word">الفتى</span> (مجرور بكسرة مقدرة)
+      </div>
+    </div>
+    <div class="bio-card">
+      <h4>📝 الاسم المنقوص</h4>
+      <p>آخره ياء لازمة قبلها كسر. تُقدَّر عليه الضمة والكسرة، وتظهر الفتحة فقط.</p>
+      <div class="example-box" style="margin:10px 0;">
+        <span class="ex-title">أمثلة</span>
+        جاءَ <span class="ex-word">القاضي</span> (مرفوع بضمة مقدرة على الياء)<br>
+        رأيتُ <span class="ex-word">القاضِيَ</span> (منصوب بالفتحة الظاهرة — الوحيدة التي تظهر)<br>
+        مررتُ بـ<span class="ex-word">القاضي</span> (مجرور بكسرة مقدرة)
+      </div>
+    </div>
+  </div>
+
+  <h3>📌 سابعاً: نائب الفاعل</h3>
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong> نائب الفاعل يحلّ محل الفاعل بعد حذفه. يتغير الفعل للمجهول: يُضمّ أوله ويُكسر ما قبل آخره.<br>
+    <strong>أنواعه:</strong> المفعول به (الأكثر) | الجار والمجرور | الظرف
+  </div>
+
+  <div class="example-box">
+    <span class="ex-title">✦ أمثلة مقارنة: المعلوم مقابل المجهول</span>
+    <table style="width:100%;border-collapse:collapse;font-size:15px;margin-top:8px;">
+      <tr style="background:rgba(37,99,235,0.1);">
+        <th style="padding:8px;text-align:right;">المعلوم (مع الفاعل)</th>
+        <th style="padding:8px;text-align:right;">المجهول (نائب الفاعل)</th>
+      </tr>
+      <tr><td style="padding:8px;">كَتَبَ الطالبُ الدرسَ</td><td style="padding:8px;">كُتِبَ <span style="color:#10b981;">الدرسُ</span> ← نائب فاعل</td></tr>
+      <tr><td style="padding:8px;">فَهِمَ الطلابُ الشرحَ</td><td style="padding:8px;">فُهِمَ <span style="color:#10b981;">الشرحُ</span> ← نائب فاعل</td></tr>
+      <tr><td style="padding:8px;">جَلَسَ المديرُ على الكرسيِّ</td><td style="padding:8px;">جُلِسَ <span style="color:#10b981;">على الكرسيِّ</span> ← نائب فاعل (ج.م)</td></tr>
+    </table>
+  </div>
+
+  <div class="ztona-box">
+    <strong>🔤 زتونة المشتقات (حفظ سريع):</strong><br>
+    • اسم الفاعل: ثلاثي = فاعِل | غير ثلاثي = ميم مضموم + كسر ما قبل الآخر.<br>
+    • صيغ المبالغة: فَعَّال / مِفعال / فَعول / فَعيل / فَعِل — تدل على التكثير.<br>
+    • اسم المفعول: ثلاثي = مَفعول | غير ثلاثي = مثل اسم الفاعل لكن بفتح ما قبل الآخر.<br>
+    • اسم التفضيل: أفعَل / فُعلى — يفيد التفضيل.<br>
+    • اسم المرة: فَعلة (فتح) | اسم الهيئة: فِعلة (كسر).<br>
+    • المنقوص: تظهر الفتحة فقط. المقصور: كل الحركات مقدرة إلا الفتحة على الصحيح.<br>
+    • نائب الفاعل: بعد فعل مبني للمجهول — يُضم أول الفعل ويُكسر ما قبل الآخر.
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك – المشتقات والأبنية</h3>
+    <div id="quiz1"></div>
+    <button class="dark-toggle" id="checkQuiz1" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+    <div id="quiz1Feedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- =========================================================== -->
+<!-- CHAPTER 2: الجملة الاسمية والنواسخ                         -->
+<!-- =========================================================== -->
+<section class="chapter" id="ch-jomlah">
+  <div class="chapter-header">
+    <div class="chapter-icon">📝</div>
+    <h2 class="chapter-title" style="color:#a78bfa;">الوحدة الثانية · الجملة الاسمية والنواسخ</h2>
+  </div>
+
+  <div class="pullquote">
+    📝 النواسخ هي الأفعال والحروف التي تدخل على الجملة الاسمية فتغير إعرابها. فهمها يعني فهم نصف أسئلة الإعراب في الامتحان.
+  </div>
+
+  <h3>📌 أولاً: كان وأخواتها</h3>
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong> كان وأخواتها <strong>ترفع المبتدأ</strong> (اسمها) و<strong>تنصب الخبر</strong> (خبرها).<br>
+    <strong>أخواتها:</strong> أصبح | أضحى | أمسى | أصبح | ظلَّ | بات | صار | ليس | مازال | مادام | مابرح | مافتئ | مانفكَّ
+  </div>
+
+  <div class="example-box">
+    <span class="ex-title">✦ أمثلة تطبيقية مع الإعراب</span>
+    <table style="width:100%;border-collapse:collapse;font-size:15px;">
+      <tr style="background:rgba(37,99,235,0.1);">
+        <th style="padding:8px;text-align:right;">الجملة</th>
+        <th style="padding:8px;text-align:right;">الاسم (مرفوع)</th>
+        <th style="padding:8px;text-align:right;">الخبر (منصوب)</th>
+      </tr>
+      <tr><td style="padding:8px;">كان <span style="color:#3b82f6;">الجوُّ</span> <span style="color:#10b981;">صافيًا</span></td><td style="padding:8px;color:#3b82f6;">الجوُّ</td><td style="padding:8px;color:#10b981;">صافيًا</td></tr>
+      <tr><td style="padding:8px;">أصبح <span style="color:#3b82f6;">الطالبُ</span> <span style="color:#10b981;">متفوقًا</span></td><td style="padding:8px;color:#3b82f6;">الطالبُ</td><td style="padding:8px;color:#10b981;">متفوقًا</td></tr>
+      <tr><td style="padding:8px;">ليس <span style="color:#3b82f6;">الكسلُ</span> <span style="color:#10b981;">محمودًا</span></td><td style="padding:8px;color:#3b82f6;">الكسلُ</td><td style="padding:8px;color:#10b981;">محمودًا</td></tr>
+      <tr><td style="padding:8px;">صار <span style="color:#3b82f6;">الولدُ</span> <span style="color:#10b981;">رجلًا</span></td><td style="padding:8px;color:#3b82f6;">الولدُ</td><td style="padding:8px;color:#10b981;">رجلًا</td></tr>
+    </table>
+  </div>
+
+  <h3>📌 ثانياً: إنّ وأخواتها</h3>
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong> إنّ وأخواتها <strong>تنصب المبتدأ</strong> (اسمها) و<strong>ترفع الخبر</strong> (خبرها).<br>
+    <strong>أخواتها:</strong> أنّ | كأنّ | لكنّ | ليتَ | لعلَّ
+  </div>
+
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>📖 معاني أحرف إنّ وأخواتها</h4>
+      <ul>
+        <li><strong>إنّ / أنّ:</strong> توكيد</li>
+        <li><strong>كأنّ:</strong> تشبيه</li>
+        <li><strong>لكنّ:</strong> استدراك</li>
+        <li><strong>ليتَ:</strong> تمنٍّ</li>
+        <li><strong>لعلَّ:</strong> ترجٍّ وإشفاق</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>📋 أمثلة مع الإعراب</h4>
+      <ul>
+        <li>إنَّ <span style="color:#f59e0b;">العلمَ</span> <span style="color:#10b981;">نورٌ</span> — العلمَ: اسم إنّ منصوب | نورٌ: خبر إنّ مرفوع</li>
+        <li>كأنَّ <span style="color:#f59e0b;">القمرَ</span> <span style="color:#10b981;">مصباحٌ</span></li>
+        <li>ليتَ <span style="color:#f59e0b;">الشبابَ</span> <span style="color:#10b981;">يعودُ</span></li>
+        <li>لعلَّ <span style="color:#f59e0b;">الغائبَ</span> <span style="color:#10b981;">قادمٌ</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <span class="ex-title">✦ الفرق الجوهري: كان تنصب الخبر | إنّ تنصب الاسم</span>
+    <strong>كان:</strong> كان <span style="color:#3b82f6;">محمدٌ</span> <span style="color:#f87171;">مجتهدًا</span> — محمدٌ مرفوع | مجتهدًا منصوب<br>
+    <strong>إنّ:</strong> إنَّ <span style="color:#f87171;">محمدًا</span> <span style="color:#10b981;">مجتهدٌ</span> — محمدًا منصوب | مجتهدٌ مرفوع<br>
+    <span class="ex-note">الحيلة: كان «كـاد» تكسر الخبر = تنصبه | إنّ «أولاً» تنصب ما يأتي بعدها = الاسم</span>
+  </div>
+
+  <h3>📌 ثالثاً: لا النافية للجنس</h3>
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong> تعمل عمل إنّ — <strong>تنصب اسمها وترفع خبرها</strong>.<br>
+    <strong>شرطان للعمل:</strong> (1) اسمها نكرة (2) متصل بها مباشرة غير مفصول عنها
+  </div>
+
+  <table class="table-bio">
+    <tr><th>نوع الاسم</th><th>إعرابه</th><th>مثال</th></tr>
+    <tr><td><strong>مفرد</strong></td><td>منصوب بالفتحة الظاهرة</td><td>لا طالبَ كسولٌ (طالبَ: اسم لا منصوب)</td></tr>
+    <tr><td><strong>مضاف</strong></td><td>منصوب بالفتحة الظاهرة</td><td>لا طالبَ علمٍ مقصِّرٌ (طالبَ مضاف، علمٍ مضاف إليه)</td></tr>
+    <tr><td><strong>شبيه بالمضاف</strong></td><td>منصوب بالفتحة</td><td>لا طالعًا جبلًا حاضرٌ</td></tr>
+  </table>
+
+  <div class="example-box">
+    <span class="ex-title">✦ لا العاملة مقابل لا المهملة</span>
+    <strong>لا النافية للجنس (عاملة):</strong> لا <span style="color:#10b981;">رجلَ</span> في الدار — رجلَ: اسم لا منصوب (نكرة + متصل)<br>
+    <strong>لا المهملة:</strong> لا <span style="color:#f87171;">الرجلُ</span> حضرَ ولا المرأةُ — الاسم معرفة فأهملت، ولا بد من تكرارها<br>
+    <span class="ex-note">القاعدة: إذا جاء بعدها معرفة → مهملة لا عمل لها</span>
+  </div>
+<h3>📌 رابعاً: أفعال المقاربة والرجاء والشروع</h3>
+
+<div class="rule-highlight">
+  <strong>القاعدة:</strong> هذه الأفعال تدخل على الجملة الاسمية فـ <strong>ترفع المبتدأ (اسمها)</strong> و<strong>تنصب الخبر (فعلًا مضارعًا)</strong>.
+</div>
+
+<div class="bio-grid">
+  <div class="bio-card">
+    <h4>⚡ أفعال المقاربة (كاد وأخواتها)</h4>
+    <p>تدل على <strong>قرب وقوع الفعل</strong>.</p>
+    <ul>
+      <li><strong>كادَ</strong> – كادَ المطرُ <span class="ex-rule">يَنزِلُ</span></li>
+      <li><strong>أَوْشَكَ</strong> – أوشكَ المريضُ <span class="ex-rule">يَشفَى</span></li>
+      <li><strong>كَرُبَ</strong> – كرُبَ الامتحانُ <span class="ex-rule">يَبدأُ</span></li>
+    </ul>
+  </div>
+  <div class="bio-card">
+    <h4>💚 أفعال الرجاء (عسى وأخواتها)</h4>
+    <p>تدل على <strong>التمني أو الرجاء</strong>.</p>
+    <ul>
+      <li><strong>عَسَى</strong> – عسَى اللهُ <span class="ex-rule">يَرحَمُنا</span></li>
+      <li><strong>حَرَى</strong> – حَرَى المجتهدُ <span class="ex-rule">يَنجَحُ</span></li>
+      <li><strong>اخلولَقَ</strong> – اخلولَقَ الصديقُ <span class="ex-rule">يَزورَنا</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="example-box">
+  <span class="ex-title">✦ أفعال الشروع (بدأ وأخواتها)</span>
+  <span class="ex-word">بدأ | شرع | أخذ | جعل | هبَّ | عَلِقَ | أنشأ | طَفِقَ</span><br>
+  مثال: <span class="ex-rule">شرعَ</span> الطالبُ <span class="ex-word">يَكتُبُ</span> الدرسَ.<br>
+  <span class="ex-note">كلها ترفع الاسم (الطالبُ) وتنصب الخبر المضارع (يكتبُ)</span>
+</div>
+
+<div class="ztona-box">
+  <strong>📝 خلاصة أفعال المقاربة والرجاء والشروع:</strong><br>
+  • <strong>المقاربة:</strong> كاد، أوشك، كرب → قرب وقوع الفعل.<br>
+  • <strong>الرجاء:</strong> عسى، حرى، اخلولق → تمني وقوع الفعل.<br>
+  • <strong>الشروع:</strong> بدأ، شرع، أخذ، جعل، هبَّ، علق، أنشأ، طفق → بدء وقوع الفعل.<br>
+  • كلها تعمل عمل <strong>كان</strong>: ترفع الاسم وتنصب الخبر (فعل مضارع).
+</div>
+  <div class="ztona-box">
+    <strong>📝 زتونة الجملة الاسمية والنواسخ:</strong><br>
+    • كان وأخواتها: ترفع الاسم (المبتدأ) + تنصب الخبر.<br>
+    • إنّ وأخواتها: تنصب الاسم (المبتدأ) + ترفع الخبر.<br>
+    • أفعال الشروع (بدأ، شرع، أخذ): ترفع الاسم وخبرها فعل مضارع.<br>
+    • لا النافية للجنس: تعمل عمل إنّ — بشرط نكرة اسمها + اتصاله بها.<br>
+    • الفرق: كان تدخل على المبتدأ والخبر | إنّ تدخل على المبتدأ والخبر لكن بعكس كان.
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك – الجملة الاسمية والنواسخ</h3>
+    <div id="quiz2"></div>
+    <button class="dark-toggle" id="checkQuiz2" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+    <div id="quiz2Feedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- =========================================================== -->
+<!-- CHAPTER 3: المنصوبات                                       -->
+<!-- =========================================================== -->
+<section class="chapter" id="ch-mansob">
+  <div class="chapter-header">
+    <div class="chapter-icon">🎯</div>
+    <h2 class="chapter-title" style="color:#60a5fa;">الوحدة الثالثة · المنصوبات</h2>
+  </div>
+
+  <div class="pullquote">
+    🎯 المنصوبات هي الأسماء التي تأتي في الجملة لأداء وظائف محددة وتُعرب منصوبة. التمييز بينها هو مهارة الامتحان الأساسية.
+  </div>
+
+  <h3>📌 أولاً: المفعول لأجله (المفعول له)</h3>
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong> مصدر قلبي منصوب يُذكر لبيان <strong>سبب</strong> وقوع الفعل — يُجيب عن سؤال «لماذا؟»<br>
+    <strong>شروطه:</strong> مصدر + قلبي (يدل على شعور) + فاعله = فاعل الفعل + يُجيب عن «لماذا»
+  </div>
+
+  <div class="example-box">
+    <span class="ex-title">✦ أمثلة على المفعول لأجله</span>
+    جئتُ <span class="ex-word">رغبةً</span> في التعلُّم — لماذا جئتَ؟ رغبةً ← مفعول لأجله<br>
+    وقفتُ <span class="ex-word">احترامًا</span> للمعلم — لماذا وقفتَ؟ احترامًا ← مفعول لأجله<br>
+    حضرتُ <span class="ex-word">طمعًا</span> في الثواب — لماذا حضرتَ؟ طمعًا ← مفعول لأجله<br>
+    <span class="ex-note">اختبار: استبدله بـ«لـ + المصدر» — جئتُ للرغبة = صحيح ← مفعول لأجله ✓</span>
+  </div>
+
+  <h3>📌 ثانياً: المفعول المطلق</h3>
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong> مصدر يُذكر لتوكيد الفعل أو بيان نوعه أو عدده.<br>
+    <strong>أنواعه الثلاثة:</strong> مؤكِّد للفعل | مبيِّن للنوع | مبيِّن للعدد
+  </div>
+
+  <table class="table-bio">
+    <tr><th>النوع</th><th>مثال</th><th>الدليل</th></tr>
+    <tr><td><strong>مؤكِّد للفعل</strong></td><td>اجتهدتُ <span style="color:#10b981;">اجتهادًا</span></td><td>منوَّن — لا إضافة ولا صفة</td></tr>
+    <tr><td><strong>مبيِّن للنوع</strong></td><td>اجتهدتُ <span style="color:#10b981;">اجتهادَ المتفوقين</span></td><td>مضاف لما يصف النوع</td></tr>
+    <tr><td><strong>مبيِّن للعدد</strong></td><td>ضربتُه <span style="color:#10b981;">ثلاثَ ضرباتٍ</span></td><td>فيه رقم أو ما يدل على العدد</td></tr>
+  </table>
+
+  <h3>📌 ثالثاً: الحال</h3>
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong> وصف فضلة منصوب يُبيّن هيئة صاحبه وقت وقوع الفعل — يُجيب عن سؤال «كيف؟»<br>
+    <strong>شروطه:</strong> منصوب + نكرة + يُجيب عن «كيف؟» + يصلح حذفه من الجملة
+  </div>
+
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🔹 أنواع الحال</h4>
+      <ul>
+        <li><strong>مفرد:</strong> جاءَ الطالبُ <span class="ex-rule">مسرعًا</span></li>
+        <li><strong>جملة فعلية:</strong> جاءَ الطالبُ <span class="ex-rule">يركضُ</span></li>
+        <li><strong>جملة اسمية:</strong> عادَ الغائبُ <span class="ex-rule">وهو فرحٌ</span></li>
+        <li><strong>شبه جملة:</strong> جلسَ الطالبُ <span class="ex-rule">أمامَ المعلم</span></li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>⚠️ تمييز الحال عن النعت</h4>
+      <p>كلاهما وصف — الفارق:</p>
+      <ul>
+        <li><strong>الحال:</strong> يصف المعرفة ← جاء الطالبُ <span class="ex-rule">مسرعًا</span> (صاحب الحال معرفة)</li>
+        <li><strong>النعت:</strong> يتبع النكرة ← جاء طالبٌ <span class="ex-rule">مسرعٌ</span> (منعوت نكرة)</li>
+      </ul>
+      <span style="font-size:14px;color:var(--muted);">الاختبار: هل صاحب الوصف معرفة أم نكرة؟</span>
+    </div>
+  </div>
+
+  <h3>📌 رابعاً: التمييز</h3>
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong> اسم نكرة منصوب يُزيل الغموض عمّا قبله — يُجيب عن سؤال «من أي نوع؟»<br>
+    <strong>نوعاه:</strong> تمييز المفرد (يُزيل غموض اسم معيّن) | تمييز النسبة/الجملة (يُزيل غموض علاقة في الجملة)
+  </div>
+
+  <div class="example-box">
+    <span class="ex-title">✦ أمثلة على التمييز</span>
+    اشتريتُ <span class="ex-word">كيلوًا</span> <span class="ex-rule">تفاحًا</span> — تفاحًا: تمييز المفرد (يُزيل غموض الكيلو)<br>
+    امتلأَ الإناءُ <span class="ex-rule">ماءً</span> — ماءً: تمييز النسبة (يُزيل غموض نسبة الامتلاء)<br>
+    طابَ محمدٌ <span class="ex-rule">نفسًا</span> — نفسًا: تمييز النسبة (يُزيل غموض طِيب محمد)<br>
+    ازدادَ الطالبُ <span class="ex-rule">علمًا</span> — علمًا: تمييز النسبة<br>
+    <span class="ex-note">اختبار: اسأل «امتلأ الإناء من أي شيء؟» الجواب = التمييز</span>
+  </div>
+
+  <h3>📌 خامساً: المفعول معه</h3>
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong> اسم منصوب بعد <strong>واو المعية</strong> (بمعنى «مع»).<br>
+    <strong>الفارق عن العطف:</strong> واو المعية: التفاوت في الفاعلية — العطف: الاشتراك في الفعل
+  </div>
+
+  <div class="example-box">
+    <span class="ex-title">✦ مقارنة: مفعول معه مقابل عطف</span>
+    سرتُ <span class="ex-word">والنيلَ</span> — النيلَ: مفعول معه (النيل لا يسير معك حقيقةً)<br>
+    سارَ <span class="ex-word">أحمدُ وعليٌّ</span> — عليٌّ: معطوف (كلاهما يسير فعلًا)<br>
+    <span class="ex-note">الاختبار: هل الطرف الثاني يشارك في الفعل فعلًا؟ نعم = عطف | لا = مفعول معه</span>
+  </div>
+
+  <h3>📌 سادساً: أسلوب الاستثناء</h3>
+  <div class="rule-highlight">
+    <strong>الأدوات:</strong> إلا | غير | سوى | عدا | خلا | حاشا<br>
+    <strong>القاعدة حسب نوع الكلام:</strong>
+  </div>
+
+  <table class="table-bio">
+    <tr><th>نوع الكلام</th><th>إعراب المستثنى</th><th>مثال</th></tr>
+    <tr>
+      <td><strong>تام مثبت</strong></td>
+      <td>منصوب وجوبًا</td>
+      <td>جاءَ الطلابُ إلا <span style="color:#10b981;">محمدًا</span></td>
+    </tr>
+    <tr>
+      <td><strong>تام منفي</strong></td>
+      <td>منصوب أو بدل (وجهان)</td>
+      <td>ما جاءَ الطلابُ إلا <span style="color:#10b981;">محمدًا / محمدٌ</span></td>
+    </tr>
+    <tr>
+      <td><strong>ناقص منفي</strong></td>
+      <td>يُعرب حسب موقعه</td>
+      <td>ما جاءَ إلا <span style="color:#10b981;">محمدٌ</span> (فاعل)</td>
+    </tr>
+  </table>
+<h3>📌 تاسعاً: أسلوب الاختصاص</h3>
+
+<div class="rule-highlight">
+  <strong>القاعدة:</strong> أسلوب يُذكر بعد ضمير المتكلم أو الخطاب لـ <strong>تخصيص</strong> من بعده، ويكون <strong>منصوبًا دائمًا</strong>.<br>
+  <strong>أدوات الاختصاص:</strong> نَحْنُ | إِيَّانَا | إِيَّاكَ | إِيَّاكُمْ | نَحْنُ مَعْشَرَ | أَيُّهَا | أَيَّتُهَا
+</div>
+
+<div class="bio-grid">
+  <div class="bio-card">
+    <h4>📖 أمثلة على أسلوب الاختصاص</h4>
+    <ul>
+      <li><span class="ex-rule">نحنُ – مَعْشَرَ العربِ – نُكْرِمُ الضيفَ</span> → <strong>مَعْشَرَ</strong>: منصوب على الاختصاص</li>
+      <li><span class="ex-rule">إِيَّاكَ – أَيُّهَا الطالبُ – أَنْ تَتَأَخَّرَ</span> → <strong>أَيُّهَا</strong>: منصوب على الاختصاص</li>
+      <li><span class="ex-rule">نَحْنُ – المُجْتَهِدُونَ – نَنْجَحُ</span> → <strong>المجتهدون</strong>: منصوب على الاختصاص (علامته الواو لأنه جمع مذكر سالم)</li>
+    </ul>
+  </div>
+  <div class="bio-card">
+    <h4>⚠️ ملاحظات هامة</h4>
+    <ul>
+      <li>يأتي بعد ضمير <strong>متكلم</strong> (نحن، إيانا) أو <strong>خطاب</strong> (إياك، إياكم).</li>
+      <li>يكون منصوبًا <strong>وجوبًا</strong> بغض النظر عن موقعه.</li>
+      <li>غالبًا ما يأتي مع <strong>أيُّها / أيَّتُها</strong> للمذكر والمؤنث.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="example-box">
+  <span class="ex-title">✦ نماذج إعرابية لأسلوب الاختصاص</span>
+  <table style="width:100%;border-collapse:collapse;font-size:15px;">
+    <tr style="background:rgba(37,99,235,0.1);">
+      <th style="padding:8px;text-align:right;">الجملة</th>
+      <th style="padding:8px;text-align:right;">المخصوص بالاختصاص (منصوب)</th>
+    </tr>
+    <tr><td style="padding:8px;">نحنُ <span style="color:#10b981;">أبناءَ</span> مصرَ نَبْنِيها</td><td style="padding:8px;color:#10b981;">أبناءَ</td></tr>
+    <tr><td style="padding:8px;">إياكُم <span style="color:#10b981;">أيُّها</span> الطلابُ أن تهملوا</td><td style="padding:8px;color:#10b981;">أيُّها</td></tr>
+    <tr><td style="padding:8px;">نحنُ <span style="color:#10b981;">المسلمينَ</span> نُحِبُ السلام</td><td style="padding:8px;color:#10b981;">المسلمينَ</td></tr>
+   </table>
+</div>
+
+<div class="ztona-box">
+  <strong>🎯 زتونة الاختصاص:</strong><br>
+  • يُستخدم بعد ضمير المتكلم أو الخطاب لتخصيص المتحدث عنهم.<br>
+  • دائمًا <strong>منصوب</strong> مهما كان نوعه (مفرد، جمع، مؤنث).<br>
+  • أدواته: نحن | إيانا | إياك | أيُّها | أيَّتُها | معشرَ.<br>
+  • مثال امتحاني: "نحنُ <u>المعلمينَ</u> نُربِّي الأجيالَ" – المعلمينَ: منصوب على الاختصاص.
+</div>
+  <h3>📌 سابعاً: المنادى</h3>
+
+  <table class="table-bio">
+    <tr><th>نوع المنادى</th><th>إعرابه</th><th>مثال</th></tr>
+    <tr><td><strong>علم مفرد</strong></td><td>مبني على الضم في محل نصب</td><td>يا <span style="color:#10b981;">محمدُ</span> اجتهِدْ</td></tr>
+    <tr><td><strong>نكرة مقصودة</strong></td><td>مبني على الضم في محل نصب</td><td>يا <span style="color:#10b981;">طالبُ</span> انتبِهْ</td></tr>
+    <tr><td><strong>نكرة غير مقصودة</strong></td><td>منصوب بالفتحة الظاهرة</td><td>يا <span style="color:#10b981;">طالبًا</span> اجتهِد في درسك</td></tr>
+    <tr><td><strong>مضاف</strong></td><td>منصوب بالفتحة الظاهرة</td><td>يا <span style="color:#10b981;">طالبَ</span> العلمِ</td></tr>
+    <tr><td><strong>شبيه بالمضاف</strong></td><td>منصوب بالفتحة الظاهرة</td><td>يا <span style="color:#10b981;">طالعًا</span> جبلًا</td></tr>
+  </table>
+
+  <div class="example-box">
+    <span class="ex-title">✦ أدوات النداء وما تدل عليه</span>
+    <span class="ex-word">يا</span> — للقريب والبعيد (الأكثر استخدامًا)<br>
+    <span class="ex-word">أيا / هيا</span> — للبعيد<br>
+    <span class="ex-word">أَ / أيْ</span> — للقريب<br>
+    <span class="ex-word">وا</span> — للندبة والتفجع (يا لفلان أو واحسرتاه)<br>
+    <span class="ex-note">الامتحان دائمًا يسأل عن إعراب المنادى — ركّز على الفرق بين المبني والمنصوب</span>
+  </div>
+<h3>📌 ثامناً: حذف أداة النداء (النداء الضمني)</h3>
+
+<div class="rule-highlight">
+  <strong>القاعدة:</strong> تحذف أداة النداء أحيانًا <strong>للاختصار أو الضرورة الشعرية</strong>، ويُعرب المنادى كأن الأداة موجودة.
+</div>
+
+<div class="bio-grid">
+  <div class="bio-card">
+    <h4>🔹 أمثلة على حذف الأداة</h4>
+    <ul>
+      <li><span class="ex-rule">رَجُلُ</span> أَقْبِلْ → أصلها: <strong>يا رجلُ</strong> أقبل</li>
+      <li><span class="ex-rule">طَالِبَ</span> العلمِ اجتهدْ → أصلها: <strong>يا طالبَ</strong> العلمِ</li>
+      <li><span class="ex-rule">قَومِي</span> أَنْصِتُوا → أصلها: <strong>يا قومِي</strong> أنصتوا</li>
+    </ul>
+  </div>
+  <div class="bio-card">
+    <h4>⚠️ علامات حذف الأداة</h4>
+    <ul>
+      <li>المنادى المفرد العلم: يُبنى على الضم (محمدُ)</li>
+      <li>المنادى المضاف: يُنصب (طالبَ العلمِ)</li>
+      <li>المنادى النكرة المقصودة: يُبنى على الضم (طالبُ)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="example-box">
+  <span class="ex-title">✦ مقارنة: وجود الأداة مقابل حذفها</span>
+  <strong>مع الأداة:</strong> <span class="ex-word">يا محمدُ</span> اجتهدْ → محمدُ: مبني على الضم<br>
+  <strong>محذوفة الأداة:</strong> <span class="ex-word">محمدُ</span> اجتهدْ → محمدُ: مبني على الضم (نفس الإعراب)<br>
+  <span class="ex-note">القاعدة الذهبية: الحذف لا يغير الإعراب، النداء ضمنيًا لا يزال موجودًا في المعنى</span>
+</div>
+  <div class="ztona-box">
+    <strong>🎯 زتونة المنصوبات (جدول المقارنة):</strong><br>
+    • المفعول لأجله: مصدر قلبي — يُجيب لماذا؟ — مثال: جئتُ <strong>رغبةً</strong><br>
+    • المفعول المطلق: مصدر من جنس الفعل — يُجيب كيف أو كم؟ — مثال: اجتهدتُ <strong>اجتهادًا</strong><br>
+    • الحال: وصف فضلة — يُجيب كيف؟ — نكرة دائمًا — مثال: جاءَ <strong>مسرعًا</strong><br>
+    • التمييز: اسم نكرة — يُزيل الغموض — مثال: امتلأَ <strong>ماءً</strong><br>
+    • المفعول معه: بعد واو المعية — تفاوت في الفاعلية — مثال: سرتُ <strong>والنيلَ</strong><br>
+    • المنادى المضاف وشبيهه: منصوب | المفرد والنكرة المقصودة: مبني على الضم.
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك – المنصوبات</h3>
+    <div id="quiz3"></div>
+    <button class="dark-toggle" id="checkQuiz3" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+    <div id="quiz3Feedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- =========================================================== -->
+<!-- CHAPTER 4: إعراب المضارع                                   -->
+<!-- =========================================================== -->
+<section class="chapter" id="ch-modal">
+  <div class="chapter-header">
+    <div class="chapter-icon">⚡</div>
+    <h2 class="chapter-title" style="color:#34d399;">الوحدة الرابعة · إعراب الفعل المضارع</h2>
+  </div>
+
+  <div class="pullquote">
+    ⚡ الفعل المضارع يُعرب ثلاثة إعرابات: رفع في الأصل، نصب بالأدوات الناصبة، وجزم بالأدوات الجازمة. السؤال في الامتحان: «لماذا هو منصوب/مجزوم؟»
+  </div>
+
+  <h3>📌 أولاً: رفع المضارع</h3>
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong> يُرفع المضارع إذا لم يسبقه <strong>ناصب ولا جازم</strong>. علامة رفعه: الضمة أو ثبوت النون (في الأفعال الخمسة).
+  </div>
+  <div class="example-box">
+    <span class="ex-title">✦ أمثلة على المضارع المرفوع</span>
+    الطالبُ <span class="ex-rule">يكتبُ</span> الدرسَ — يكتبُ: مرفوع بالضمة (لا ناصب ولا جازم)<br>
+    الطلابُ <span class="ex-rule">يكتبون</span> — مرفوع بثبوت النون (من الأفعال الخمسة)<br>
+    أنتَ <span class="ex-rule">تقرأُ</span> كثيرًا — مرفوع بالضمة الظاهرة
+  </div>
+
+  <h3>📌 ثانياً: نصب المضارع</h3>
+  <div class="rule-highlight">
+    <strong>أدوات النصب:</strong> <span style="color:#fbbf24;">أن | لن | كي | حتى | لام التعليل | لام الجحود | فاء السببية | واو المعية</span><br>
+    <strong>علامة النصب:</strong> الفتحة (الصحيح) | حذف النون (الأفعال الخمسة)
+  </div>
+
+  <table class="table-bio">
+    <tr><th>الأداة</th><th>المثال</th><th>ملاحظة</th></tr>
+    <tr><td><strong>أن</strong></td><td>أريدُ <span style="color:#10b981;">أن أنجحَ</span></td><td>تُقدَّر أحيانًا: جئتُ (أن) أتعلمَ</td></tr>
+    <tr><td><strong>لن</strong></td><td><span style="color:#10b981;">لن أتقاعسَ</span> عن الواجب</td><td>لن: نفي + نصب + استقبال</td></tr>
+    <tr><td><strong>كي</strong></td><td>درستُ <span style="color:#10b981;">كي أتفوقَ</span></td><td>كي = لأجل أن</td></tr>
+    <tr><td><strong>حتى</strong></td><td>اجتهدتُ <span style="color:#10b981;">حتى أنجحَ</span></td><td>بمعنى «لكي» أو «إلى أن»</td></tr>
+    <tr><td><strong>لام التعليل</strong></td><td>جئتُ <span style="color:#10b981;">لأتعلمَ</span></td><td>اللام بمعنى «لأجل»</td></tr>
+    <tr><td><strong>فاء السببية</strong></td><td>اجتهدتُ <span style="color:#10b981;">فأنجحَ</span></td><td>بعد نفي أو طلب</td></tr>
+  </table>
+
+  <h3>📌 ثالثاً: جزم المضارع</h3>
+  <div class="rule-highlight">
+    <strong>أدوات الجزم:</strong><br>
+    — تجزم فعلًا واحدًا: <span style="color:#fbbf24;">لم | لمّا | لام الأمر | لا الناهية</span><br>
+    — تجزم فعلين (أداة الشرط + جواب الشرط): <span style="color:#fbbf24;">إن | من | ما | مهما | متى | أينما | حيثما | أيّ | إذما</span>
+  </div>
+
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>⚡ جزم فعل واحد</h4>
+      <div class="example-box" style="margin:8px 0;">
+        <span class="ex-title">أمثلة</span>
+        <span class="ex-word">لم</span> <span class="ex-rule">يكتبْ</span> الطالبُ — جزم بلم<br>
+        <span class="ex-word">لمّا</span> <span class="ex-rule">يصلْ</span> بعدُ — جزم بلما<br>
+        <span class="ex-word">لـ</span><span class="ex-rule">يكتبْ</span> الطالبُ — جزم بلام الأمر<br>
+        <span class="ex-word">لا</span> <span class="ex-rule">تكذبْ</span> — جزم بلا الناهية
+      </div>
+    </div>
+    <div class="bio-card">
+      <h4>⚡ جزم فعلين (الشرط)</h4>
+      <div class="example-box" style="margin:8px 0;">
+        <span class="ex-title">أمثلة</span>
+        <span class="ex-word">إن</span> <span class="ex-rule">تجتهدْ</span> <span class="ex-rule">تنجحْ</span><br>
+        <span class="ex-word">من</span> <span class="ex-rule">يزرعْ</span> <span class="ex-rule">يحصدْ</span><br>
+        <span class="ex-word">متى</span> <span class="ex-rule">تأتِ</span> <span class="ex-rule">أكرمْكَ</span><br>
+        <span class="ex-note">الأول: فعل الشرط مجزوم | الثاني: جواب الشرط مجزوم</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>📌 رابعاً: اقتران جواب الشرط بالفاء</h3>
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong> يجب ربط جواب الشرط بالفاء في خمس حالات:
+  </div>
+
+  <table class="table-bio">
+    <tr><th>الحالة</th><th>مثال</th></tr>
+    <tr><td>جملة اسمية</td><td>إن تدرسْ <span style="color:#10b981;">فأنتَ ناجحٌ</span></td></tr>
+    <tr><td>مقترن بـ«قد»</td><td>إن تجتهدْ <span style="color:#10b981;">فقد نجحتَ</span></td></tr>
+    <tr><td>مقترن بـ«سوف/السين»</td><td>إن تذاكرْ <span style="color:#10b981;">فسوف تنجحُ</span></td></tr>
+    <tr><td>فعل جامد</td><td>إن تُكرمْني <span style="color:#10b981;">فنِعمَ</span> الجزاءُ</td></tr>
+    <tr><td>فعل طلبي (أمر/نهي)</td><td>إن جئتَ <span style="color:#10b981;">فادخُلْ</span></td></tr>
+  </table>
+
+  <div class="ztona-box">
+    <strong>⚡ زتونة إعراب المضارع:</strong><br>
+    • الأصل: مرفوع (إذا لم يسبقه ناصب أو جازم).<br>
+    • النصب: أن، لن، كي، حتى، لام التعليل، لام الجحود، فاء السببية، واو المعية.<br>
+    • الجزم (فعل واحد): لم، لمّا، لام الأمر، لا الناهية.<br>
+    • الجزم (فعلان): أدوات الشرط الجازمة — فعل الشرط + جوابه كلاهما مجزوم.<br>
+    • الفاء في جواب الشرط: جملة اسمية | قد | سوف | جامد | طلبي.
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك – إعراب المضارع</h3>
+    <div id="quiz4"></div>
+    <button class="dark-toggle" id="checkQuiz4" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+    <div id="quiz4Feedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- =========================================================== -->
+<!-- CHAPTER 5: الممنوع من الصرف                               -->
+<!-- =========================================================== -->
+<section class="chapter" id="ch-mamno3">
+  <div class="chapter-header">
+    <div class="chapter-icon">🚫</div>
+    <h2 class="chapter-title" style="color:#f87171;">الوحدة الخامسة · الممنوع من الصرف</h2>
+  </div>
+
+  <div class="pullquote">
+    🚫 الممنوع من الصرف اسم <strong>لا يُنوَّن</strong> ويُجرّ <strong>بالفتحة</strong> بدلًا من الكسرة — ما لم يُعرَّف بأل أو يُضَف. هذا هو قلب الموضوع.
+  </div>
+
+  <div class="formula-box" style="font-size:16px;">
+    علامة الممنوع من الصرف: لا تنوين + جر بالفتحة<br>
+    <span style="font-size:13px;opacity:0.7;">الاستثناء: إذا دخلت عليه أل أو أُضيف ← يُجرّ بالكسرة العادية</span>
+  </div>
+
+  <h3>📌 أولاً: المنع لعلة واحدة — صيغة منتهى الجموع</h3>
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong> كل جمع تكسير يأتي على وزن <strong>مَفاعِل</strong> أو <strong>مَفاعيل</strong> يُمنع من الصرف.<br>
+    هذا هو الوحيد الذي يُمنع لعلة واحدة فقط.
+  </div>
+
+  <div class="example-box">
+    <span class="ex-title">✦ أمثلة على صيغة منتهى الجموع</span>
+    <span class="ex-word">مَساجِد</span> (مَفاعِل) | <span class="ex-word">مَدارِس</span> | <span class="ex-word">مَكاتِب</span> | <span class="ex-word">أساليب</span> | <span class="ex-word">مَفاتيح</span> (مَفاعيل) | <span class="ex-word">قَناديل</span><br>
+    في الجملة: مررتُ بـ<span class="ex-rule">مساجدَ</span> جميلةٍ — بالفتحة لا بالكسرة<br>
+    <span class="ex-note">كيف تتعرف عليها؟ جمع + ألف المد في الوسط أو بعد ثلاثة أحرف</span>
+  </div>
+
+  <h3>📌 ثانياً: المنع لعلتين — أسباب العلمية</h3>
+
+  <table class="table-bio">
+    <tr><th>السببان</th><th>الشرط</th><th>أمثلة</th></tr>
+    <tr>
+      <td><strong>علمية + تأنيث</strong></td>
+      <td>علم مؤنث بتاء أو بالمعنى</td>
+      <td>فاطمةَ، زينبَ، مريمَ، سوريا، مصرَ</td>
+    </tr>
+    <tr>
+      <td><strong>علمية + وزن الفعل</strong></td>
+      <td>علم على وزن فعل مضارع</td>
+      <td>أحمدَ، يزيدَ، يشكرَ، تغلبَ</td>
+    </tr>
+    <tr>
+      <td><strong>علمية + العجمة</strong></td>
+      <td>علم أعجمي أكثر من ثلاثة أحرف</td>
+      <td>إبراهيمَ، إسماعيلَ، يعقوبَ، إسحاقَ</td>
+    </tr>
+    <tr>
+      <td><strong>علمية + التركيب</strong></td>
+      <td>علم مركّب مزجي</td>
+      <td>بَعلبَكَّ، حَضرمَوتَ، مَعدي كَرِبَ</td>
+    </tr>
+    <tr>
+      <td><strong>علمية + الألف والنون</strong></td>
+      <td>علم فيه ألف ونون زائدتان</td>
+      <td>عثمانَ، رمضانَ، عِمرانَ، سلمانَ</td>
+    </tr>
+  </table>
+
+  <h3>📌 ثالثاً: المنع لعلتين — أسباب الوصفية</h3>
+
+  <table class="table-bio">
+    <tr><th>السببان</th><th>الشرط</th><th>أمثلة</th></tr>
+    <tr>
+      <td><strong>وصفية + وزن أفعَل</strong></td>
+      <td>الوصف على وزن أفعل له مؤنث فُعلى</td>
+      <td>أحمرَ، أكبرَ، أفضلَ، أجملَ (مؤنثها: حمراء، كبرى...)</td>
+    </tr>
+    <tr>
+      <td><strong>وصفية + الألف والنون</strong></td>
+      <td>وصف أصلي فيه ألف ونون زائدتان</td>
+      <td>غضبانَ، سكرانَ، عطشانَ (مؤنثها: غضبى لا غضبانة)</td>
+    </tr>
+  </table>
+
+  <div class="example-box">
+    <span class="ex-title">✦ تطبيق: الفرق في الجر</span>
+    مررتُ بـ<span class="ex-word">فاطمةَ</span> — فاطمة ممنوعة من الصرف: مجرورة بالفتحة<br>
+    مررتُ بـ<span class="ex-word">الفاطمةِ</span> — دخلت عليها أل: مجرورة بالكسرة (رُدَّ إليها الصرف)<br>
+    مررتُ بـ<span class="ex-word">فاطمةِ</span> أختِكَ — أضيفت: مجرورة بالكسرة (رُدَّ إليها الصرف)<br>
+    <span class="ex-note">القاعدة الذهبية: أل أو إضافة = يُرَدّ إليها الصرف ← كسرة وتنوين</span>
+  </div>
+
+  <div class="ztona-box">
+    <strong>🚫 زتونة الممنوع من الصرف (حفظ سريع):</strong><br>
+    • علة واحدة: صيغة منتهى الجموع (مَفاعِل / مَفاعيل) — مساجد، مدارس.<br>
+    • علتان من العلمية: تأنيث (فاطمة) | وزن فعل (أحمد) | عجمة (إبراهيم) | تركيب (بعلبك) | ألف ونون (عثمان).<br>
+    • علتان من الوصفية: وزن أفعل (أحمر) | ألف ونون (غضبان).<br>
+    • علامته: لا تنوين + جر بالفتحة.<br>
+    • استثناء: مع أل أو الإضافة ← يُجرّ بالكسرة ويُردّ إليه الصرف.
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك – الممنوع من الصرف</h3>
+    <div id="quiz5"></div>
+    <button class="dark-toggle" id="checkQuiz5" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+    <div id="quiz5Feedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- =========================================================== -->
+<!-- CHAPTER 6: التوابع                                         -->
+<!-- =========================================================== -->
+<section class="chapter" id="ch-tawabe3">
+  <div class="chapter-header">
+    <div class="chapter-icon">🔗</div>
+    <h2 class="chapter-title" style="color:#fb923c;">الوحدة السادسة · التوابع</h2>
+  </div>
+
+  <div class="pullquote">
+    🔗 التوابع أربعة: النعت | التوكيد | العطف | البدل. كلها تتبع ما قبلها في الإعراب — لكن لكلٍّ منها وظيفة مختلفة وشروط تمييزه عن الآخر.
+  </div>
+
+  <h3>📌 أولاً: النعت (الصفة)</h3>
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong> النعت تابع يصف المنعوت ويتبعه في: <strong>الإعراب + التذكير/التأنيث + التعريف/التنكير + الإفراد/التثنية/الجمع</strong>
+  </div>
+
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🔹 النعت الحقيقي</h4>
+      <p>يصف المنعوت مباشرةً — يتبعه في الأربعة.</p>
+      <div class="example-box" style="margin:8px 0;">
+        <span class="ex-title">أمثلة</span>
+        جاءَ الطالبُ <span class="ex-rule">المجتهدُ</span> — نعت مرفوع<br>
+        رأيتُ طالبًا <span class="ex-rule">مجتهدًا</span> — نعت منصوب<br>
+        مررتُ بطالبٍ <span class="ex-rule">مجتهدٍ</span> — نعت مجرور
+      </div>
+    </div>
+    <div class="bio-card">
+      <h4>🔹 النعت السببي</h4>
+      <p>يصف اسمًا مرتبطًا بالمنعوت (لا يصف المنعوت مباشرةً).</p>
+      <div class="example-box" style="margin:8px 0;">
+        <span class="ex-title">أمثلة</span>
+        جاءَ الطالبُ <span class="ex-rule">المجتهدُ</span> <span class="ex-word">أبوهُ</span> — المجتهدُ: نعت سببي يصف الأب لا الطالب<br>
+        <span class="ex-note">علامته: يُتبع بضمير يعود على المنعوت</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>📌 ثانياً: التوكيد</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🔹 التوكيد اللفظي</h4>
+      <p>تكرار نفس اللفظ — يُفيد التأكيد بالتكرار.</p>
+      <div class="example-box" style="margin:8px 0;">
+        <span class="ex-title">أمثلة</span>
+        جاءَ <span class="ex-rule">جاءَ</span> الحقُّ<br>
+        نعم <span class="ex-rule">نعم</span> سأفعلُها<br>
+        كلٌّ <span class="ex-rule">كلٌّ</span> سيُحاسَب
+      </div>
+    </div>
+    <div class="bio-card">
+      <h4>🔹 التوكيد المعنوي</h4>
+      <p>بألفاظ محددة: نفسُه | عينُه | كلُّه | جميعُه | كلاهما | كلتاهما | أجمعون | جمعاء</p>
+      <div class="example-box" style="margin:8px 0;">
+        <span class="ex-title">أمثلة</span>
+        جاءَ الطالبُ <span class="ex-rule">نفسُهُ</span> — نفسُهُ: توكيد مرفوع<br>
+        قرأتُ الكتابَ <span class="ex-rule">كلَّهُ</span> — كلَّه: توكيد منصوب<br>
+        حضرَ الفريقُ <span class="ex-rule">أجمعونَ</span> — أجمعون: توكيد مرفوع بالواو
+      </div>
+    </div>
+  </div>
+
+  <h3>📌 ثالثاً: العطف</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🔹 عطف النسق</h4>
+      <p>تابع يتوسط بينه وبين متبوعه <strong>حرف عطف</strong>.</p>
+      <div class="rule-highlight" style="margin:8px 0;padding:10px 16px;">
+        <strong>حروف العطف:</strong> الواو | الفاء | ثمَّ | أو | أم | بل | لكن | حتى | لا
+      </div>
+      <div class="example-box" style="margin:8px 0;">
+        <span class="ex-title">أمثلة</span>
+        جاءَ محمدٌ <span class="ex-word">و</span><span class="ex-rule">عليٌّ</span> — عطف مرفوع<br>
+        رأيتُ أحمدَ <span class="ex-word">ثمَّ</span> <span class="ex-rule">خالدًا</span> — عطف منصوب<br>
+        مررتُ بزيدٍ <span class="ex-word">و</span><span class="ex-rule">عمرٍو</span> — عطف مجرور
+      </div>
+    </div>
+    <div class="bio-card">
+      <h4>🔹 عطف البيان</h4>
+      <p>تابع يوضح متبوعه <strong>بدون حرف عطف</strong> — جامد دائمًا.</p>
+      <div class="example-box" style="margin:8px 0;">
+        <span class="ex-title">أمثلة</span>
+        مررتُ بأخيكَ <span class="ex-rule">خالدٍ</span> — خالدٍ: عطف بيان يُعيّن «أخيك»<br>
+        رأيتُ أباكَ <span class="ex-rule">محمدًا</span> — محمدًا: عطف بيان<br>
+        <span class="ex-note">الفرق عن النعت: عطف البيان جامد (اسم ذات)، النعت مشتق</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>📌 رابعاً: البدل</h3>
+  <div class="rule-highlight">
+    <strong>القاعدة:</strong> تابع يُقصد به الحكم دون متبوعه — «المقصود بالحديث هو البدل لا المبدل منه».<br>
+    <strong>ملاحظة مهمة:</strong> بدل البعض وبدل الاشتمال لازمهما ضمير يعود على المبدل منه.
+  </div>
+
+  <table class="table-bio">
+    <tr><th>النوع</th><th>التعريف</th><th>مثال</th><th>ملاحظة</th></tr>
+    <tr>
+      <td><strong>بدل مطابق (كل من كل)</strong></td>
+      <td>البدل = المبدل منه تمامًا</td>
+      <td>جاءَ أخوكَ <span style="color:#10b981;">محمدٌ</span></td>
+      <td>لا ضمير فيه</td>
+    </tr>
+    <tr>
+      <td><strong>بدل بعض من كل</strong></td>
+      <td>البدل جزء من المبدل منه</td>
+      <td>أكلتُ الرغيفَ <span style="color:#10b981;">نصفَهُ</span></td>
+      <td>فيه ضمير يعود على الكل</td>
+    </tr>
+    <tr>
+      <td><strong>بدل اشتمال</strong></td>
+      <td>المبدل منه يشتمل على البدل معنويًا</td>
+      <td>أعجبني محمدٌ <span style="color:#10b981;">خُلُقُهُ</span></td>
+      <td>فيه ضمير يعود على المبدل منه</td>
+    </tr>
+  </table>
+
+  <div class="example-box">
+    <span class="ex-title">✦ التمييز بين أنواع التوابع الأربعة في جملة واحدة</span>
+    جاءَ الطالبُ <span class="ex-word">المجتهدُ</span> <span class="ex-word">نفسُهُ</span> <span class="ex-word">وأخوهُ</span> <span class="ex-word">علِيٌّ</span><br>
+    — «المجتهدُ»: <span class="ex-rule">نعت</span> مرفوع<br>
+    — «نفسُهُ»: <span class="ex-rule">توكيد معنوي</span> مرفوع<br>
+    — «وأخوهُ»: <span class="ex-rule">عطف نسق</span> (معطوف) مرفوع<br>
+    — «علِيٌّ»: <span class="ex-rule">عطف بيان أو بدل مطابق</span> مرفوع
+  </div>
+
+  <div class="ztona-box">
+    <strong>🔗 زتونة التوابع (الفروق الجوهرية):</strong><br>
+    • النعت: وصف — يتبع المنعوت في الأربعة — مشتق أو جملة.<br>
+    • التوكيد اللفظي: تكرار اللفظ. المعنوي: نفسُه/عينُه/كلُّه/أجمعون.<br>
+    • العطف بالحروف: الواو/الفاء/ثمَّ/أو... | عطف البيان: جامد بلا حرف.<br>
+    • البدل المطابق: البدل = المبدل منه | بدل البعض: جزء + ضمير | بدل الاشتمال: معنوي + ضمير.<br>
+    • كلها تتبع ما قبلها في الإعراب (رفعًا أو نصبًا أو جرًّا).
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك – التوابع</h3>
+    <div id="quiz6"></div>
+    <button class="dark-toggle" id="checkQuiz6" style="margin-top:20px;">✅ تحقق من الإجابات</button>
+    <div id="quiz6Feedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+</div><!-- end .container -->
+
+<!-- ===== Footer ===== -->
+<footer class="footer-main">
+  <div class="footer-inner">
+    <span class="footer-brand-name">『 ÄḶ.ḊЁḶṚ 』<br>&<br>『 Ḷ.Ö.Ṛ.Ḋ 』</span>
+    <div class="footer-tagline">مرجع النحو والقواعد بالكامل · الثانوية العامة المصرية 2026</div>
+    <div class="footer-divider"></div>
+    <div class="footer-buttons">
+      <a href="https://wa.me/+201557326736?text=ازيك+يا+『 ÄḶ.ḊЁḶṚ 』+كونت+عايز/ه+حاجه+عن+التطبيق" target="_blank" class="footer-btn">تواصل مع 『 ÄḶ.ḊЁḶṚ 』 واتساب 📨</a>
+      <a href="https://t.me/al_delr_2" target="_blank" class="footer-btn">تواصل مع 『 ÄḶ.ḊЁḶṚ 』 تيليجرام 📩</a>
+    </div>
+    <br><hr><br>
+    <div class="footer-buttons">
+      <a href="https://wa.me/+201221143060?text=ازيك+يا+​『 Ḷ.Ö.Ṛ.Ḋ 』+كونت+عايز/ه+حاجه+عن+التطبيق+او+الويب+سايد+بتاع+المواد" target="_blank" class="footer-btn">تٌوٌآصّلَ مًعٌ 『 Ḷ.Ö.Ṛ.Ḋ 』وٌتٌسِآبً 📨</a><br>
+      <a href="https://t.me/hkrroy" target="_blank"  class="footer-btn">تٌوٌآصّلَ مًعٌ 『 Ḷ.Ö.Ṛ.Ḋ 』تٌيَلَيَجّرآمً 📩</a><br>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">جميع الحقوق محفوظة © 2026 لـ <span style="color:#fbbf24;">『 ÄḶ.ḊЁḶṚ 』& 『 Ḷ.Ö.Ṛ.Ḋ 』</span><br>صُمم لمساعدة طلاب الثانوية العامة ·   ♥</div>
+  </div>
+  
+  <center>
+   <div><span style="color: greenyellow;">بالتوفيق لل جميع ♡<br>
+ 𝑮𝒐𝒐𝒅 𝒍𝒖𝒄𝒌 𝒕𝒐 𝒆𝒗𝒆𝒓𝒚𝒐
+ 𝒏𝒆 <span></cente> 
+</footer>
+
+<script>
+function playMySound(id){var a=document.getElementById(id);if(a){a.currentTime=0;a.play();}}
+
+(function(){
+  // Dark Mode
+  const dt=document.getElementById('darkModeToggle');
+  if(dt)dt.addEventListener('click',()=>{document.body.classList.toggle('dark');dt.innerHTML=document.body.classList.contains('dark')?'☀️ وضع نهاري':'🌙 وضع ليلي';});
+
+  // Progress Bar
+  window.addEventListener('scroll',()=>{
+    const ws=document.documentElement.scrollTop,h=document.documentElement.scrollHeight-window.innerHeight;
+    const pb=document.getElementById('progressBar');if(pb)pb.style.width=(ws/h)*100+'%';
+  });
+
+  // Search
+  const si=document.getElementById('searchInput'),sb=document.getElementById('searchBtn'),rd=document.getElementById('searchResults');
+  function doSearch(){
+    const t=si.value.trim();if(rd){rd.innerHTML='';rd.style.display='none';}if(!t)return;
+    document.querySelectorAll('.highlight').forEach(el=>{const p=el.parentNode;p.replaceChild(document.createTextNode(el.textContent),el);p.normalize();});
+    const cont=document.querySelector('.container');if(!cont)return;
+    const walker=document.createTreeWalker(cont,NodeFilter.SHOW_TEXT,null);
+    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    const matches=[];
+    nodes.forEach(node=>{
+      if(node.parentElement.tagName==='SCRIPT'||node.parentElement.classList?.contains('highlight'))return;
+      const rx=new RegExp(`(${t})`,'gi');if(rx.test(node.textContent)){
+        const sp=document.createElement('span');
+        sp.innerHTML=node.textContent.replace(new RegExp(`(${t})`,'gi'),`<mark class="highlight" style="background:#fbbf24;color:#000;border-radius:4px;padding:0 2px;">$1</mark>`);
+        node.parentNode.replaceChild(sp,node);
+        const sec=sp.closest('.chapter,.bio-card,p');if(sec&&!matches.includes(sec))matches.push(sec);
+      }
+    });
+    if(matches.length&&rd){rd.style.display='block';matches.slice(0,8).forEach((sec,i)=>{const li=document.createElement('li');li.textContent=(sec.classList.contains('chapter')?sec.querySelector('h2')?.textContent:sec.textContent.slice(0,60))||`نتيجة ${i+1}`;li.addEventListener('click',()=>{sec.scrollIntoView({behavior:'smooth',block:'center'});rd.style.display='none';});rd.appendChild(li);});}
+  }
+  if(sb)sb.addEventListener('click',doSearch);
+  if(si)si.addEventListener('keypress',e=>{if(e.key==='Enter')doSearch();});
+
+  // Quiz Helper
+  function buildQuiz(cid,qs){
+    const c=document.getElementById(cid);if(!c)return;
+    let h='';qs.forEach((q,i)=>{h+=`<div class="quiz-question">${i+1}. ${q.q}</div><div class="quiz-options">`;q.options.forEach((o,j)=>{h+=`<label><input type="radio" name="${cid}_${i}" value="${j}"> ${o}</label>`;});h+=`</div>`;});c.innerHTML=h;
+  }
+  function checkQuiz(qs,cid,fid){
+    let s=0;qs.forEach((q,i)=>{const sel=document.querySelector(`input[name="${cid}_${i}"]:checked`);if(sel&&parseInt(sel.value)===q.correct)s++;});
+    const f=document.getElementById(fid);if(f){f.textContent=`نتيجتك: ${s} / ${qs.length}`;if(s===qs.length)f.textContent+=' 🏆 ممتاز!';else if(s>=qs.length*0.7)f.textContent+=' 👍 جيد جداً!';else f.textContent+=' 📚 راجع المادة مرة ثانية.';}
+  }
+
+  // Quiz 1 — المشتقات
+  const q1=[
+    {q:'ما وزن اسم الفاعل من الفعل «انطلق»؟',options:['مُنطلَق','مُنطلِق','مُنطلَقة','انطلاق'],correct:1},
+    {q:'أيّ الكلمات التالية صيغة مبالغة على وزن «فَعول»؟',options:['كاتب','صَبور','مِقدام','كذّاب'],correct:1},
+    {q:'اسم المفعول من الفعل «استخرج» هو:',options:['مُستخرِج','مُستخرَج','استخراج','مُستخرَجة'],correct:1},
+    {q:'ما الفرق بين «ضَربة» و«ضِربة»؟',options:['لا فرق بينهما','ضَربة اسم مرة وضِربة اسم هيئة','ضَربة اسم هيئة وضِربة اسم مرة','كلتاهما مصدر صريح'],correct:1},
+    {q:'«مَكتَب» هو:',options:['مصدر صريح','اسم مكان أو مصدر ميمي','اسم فاعل','صيغة مبالغة'],correct:1},
+    {q:'في جملة «كُتِبَ الدرسُ»، «الدرسُ» هو:',options:['فاعل مرفوع','مبتدأ مرفوع','نائب فاعل مرفوع','خبر مرفوع'],correct:2},
+    {q:'اسم التفضيل من الفعل «جَمُل» هو:',options:['جميل','جَمَّال','أجمل','مِجمال'],correct:2},
+    {q:'«حُرِّية» هي مثال على:',options:['اسم مفعول','مصدر صناعي','مصدر ميمي','اسم هيئة'],correct:1},
+    {q:'الاسم المنقوص «القاضي» في جملة «مررتُ بالقاضي» يُعرب:',options:['مجرور بالفتحة','مجرور بكسرة مقدرة على الياء','مجرور بكسرة ظاهرة','منصوب بالفتحة'],correct:1},
+    {q:'المصدر المؤول في «يسعدني أن تنجحَ» في محل:',options:['مفعول به','فاعل','خبر','مبتدأ'],correct:1}
+  ];
+  buildQuiz('quiz1',q1);
+  const c1=document.getElementById('checkQuiz1');if(c1)c1.addEventListener('click',()=>checkQuiz(q1,'quiz1','quiz1Feedback'));
+
+  // Quiz 2 — النواسخ
+  const q2=[
+    {q:'في جملة «كان الطالبُ مجتهدًا»، «مجتهدًا» يُعرب:',options:['خبر مرفوع','اسم كان مرفوع','خبر كان منصوب','حال منصوب'],correct:2},
+    {q:'أي الجمل صحيحة نحويًا مع «إنّ»؟',options:['إنَّ العلمُ نافعٌ','إنَّ العلمَ نافعٌ','إنَّ العلمَ نافعًا','إنَّ العلمِ نافعٌ'],correct:1},
+    {q:'«لا طالبَ علمٍ مقصِّرٌ» — نوع اسم «لا» هو:',options:['مفرد','مضاف','شبيه بالمضاف','علم'],correct:1},
+    {q:'«ليتَ» تفيد:',options:['التشبيه','التوكيد','التمني','الترجي'],correct:2},
+    {q:'«كأنَّ» تفيد:',options:['الاستدراك','التشبيه','التمني','التوكيد'],correct:1},
+    {q:'في جملة «لا رجلَ في الدار»، «رجلَ» يُعرب:',options:['فاعل مرفوع','اسم لا منصوب','مبتدأ مرفوع','خبر مرفوع'],correct:1},
+    {q:'ما الفرق بين «كان» و«إنّ» في العمل؟',options:['لا فرق بينهما','كان ترفع الاسم وتنصب الخبر | إنّ تنصب الاسم وترفع الخبر','كلتاهما تنصبان الاسم وترفعان الخبر','كان تنصب الاسم وترفع الخبر | إنّ ترفع الاسم وتنصب الخبر'],correct:1},
+    {q:'متى تُهمَل لا النافية للجنس؟',options:['إذا كان اسمها نكرة','إذا كان اسمها معرفة أو مفصولًا عنها','إذا كان اسمها مضافًا','إذا تكررت'],correct:1},
+    {q:'«مازال محمدٌ مجتهدًا» — «مازال» من أخوات:',options:['إنّ','كان','أفعال الشروع','أفعال القلوب'],correct:1},
+    {q:'«لعلَّ» تفيد:',options:['التشبيه','التوكيد','التمني','الترجي والإشفاق'],correct:3}
+  ];
+  buildQuiz('quiz2',q2);
+  const c2=document.getElementById('checkQuiz2');if(c2)c2.addEventListener('click',()=>checkQuiz(q2,'quiz2','quiz2Feedback'));
+
+  // Quiz 3 — المنصوبات
+  const q3=[
+    {q:'حدد نوع المنصوب في «جئتُ رغبةً في التعلم»:',options:['مفعول به','مفعول مطلق','مفعول لأجله','حال'],correct:2},
+    {q:'«اجتهدتُ اجتهادَ المتفوقين» — نوع المفعول المطلق:',options:['مؤكِّد للفعل','مبيِّن للنوع','مبيِّن للعدد','مفعول به'],correct:1},
+    {q:'ما نوع «مسرعًا» في «جاء الطالبُ مسرعًا»؟',options:['نعت','خبر كان','حال','تمييز'],correct:2},
+    {q:'«امتلأ الإناءُ ماءً» — «ماءً» يُعرب:',options:['حال','مفعول به','تمييز','خبر'],correct:2},
+    {q:'«جاءَ الطلابُ إلا محمدًا» — «محمدًا» يُعرب:',options:['فاعل مرفوع','مستثنى منصوب','بدل','مفعول به'],correct:1},
+    {q:'«يا طالبَ العلمِ اجتهِدْ» — «طالبَ» يُعرب:',options:['مبني على الضم','منصوب لأنه مضاف','مرفوع','مجرور'],correct:1},
+    {q:'«سرتُ والنيلَ» — «النيلَ» يُعرب:',options:['معطوف مرفوع','مفعول معه منصوب','حال منصوب','فاعل'],correct:1},
+    {q:'المنادى المفرد العلم يُبنى على:',options:['الفتح','الضم','الكسر','السكون'],correct:1},
+    {q:'في الكلام التام المنفي، المستثنى بـ«إلا» يجوز فيه:',options:['النصب فقط','الرفع فقط','النصب أو البدل'],correct:2},
+    {q:'شرط المفعول لأجله أن يكون:',options:['اسمًا جامدًا','مصدرًا قلبيًا يُجيب لماذا؟','ظرفًا','فعلًا مضارعًا'],correct:1}
+  ];
+  buildQuiz('quiz3',q3);
+  const c3=document.getElementById('checkQuiz3');if(c3)c3.addEventListener('click',()=>checkQuiz(q3,'quiz3','quiz3Feedback'));
+
+  // Quiz 4 — المضارع
+  const q4=[
+    {q:'«لن يُهملَ الطالبُ واجبَهُ» — «يُهملَ» يُعرب:',options:['مرفوع بالضمة','منصوب بالفتحة بـ«لن»','مجزوم بالسكون','منصوب بحذف النون'],correct:1},
+    {q:'في «إن تجتهدْ تنجحْ» — كم فعلًا مجزومًا؟',options:['واحد فقط','اثنان','لا مجزوم','ثلاثة'],correct:1},
+    {q:'«أريد أن أسافرَ» — «أسافرَ» منصوب بـ:',options:['لن','أن','كي','لام التعليل'],correct:1},
+    {q:'«لم يكتبْ الطالبُ» — «يكتبْ» مجزوم بـ:',options:['لا الناهية','لام الأمر','لم','لمّا'],correct:2},
+    {q:'متى يجب اقتران جواب الشرط بالفاء؟',options:['إذا كان جملة فعلية فقط','إذا كان جملة اسمية أو مع قد أو سوف أو فعلًا جامدًا أو طلبيًا','دائمًا','إذا كانت أداة الشرط «لو»'],correct:1},
+    {q:'«لا تكذبْ» — «تكذبْ» مجزوم بـ:',options:['لم','لمّا','لا الناهية','لام الأمر'],correct:2},
+    {q:'«درستُ كي أتفوقَ» — «أتفوقَ» منصوب بـ:',options:['أن','لن','كي','حتى'],correct:2},
+    {q:'«لِيكتبِ الطالبُ» — «يكتبِ» مجزوم بـ:',options:['لم','لا الناهية','لام الأمر','لمّا'],correct:2},
+    {q:'أداة الشرط «متى» تجزم:',options:['فعلًا واحدًا','فعلين: فعل الشرط وجوابه','لا تجزم شيئًا','ثلاثة أفعال'],correct:1},
+    {q:'إذا سبق الفعلَ المضارعَ ناصبٌ ولا جازم، فهو:',options:['مرفوع','منصوب','مجزوم','مبني'],correct:1}
+  ];
+  buildQuiz('quiz4',q4);
+  const c4=document.getElementById('checkQuiz4');if(c4)c4.addEventListener('click',()=>checkQuiz(q4,'quiz4','quiz4Feedback'));
+
+  // Quiz 5 — الممنوع من الصرف
+  const q5=[
+    {q:'لماذا لا يُنوَّن «مساجد»؟',options:['علم مؤنث','صيغة منتهى الجموع','وصف على وزن أفعل','علم أعجمي'],correct:1},
+    {q:'«فاطمة» ممنوعة من الصرف لعلتي:',options:['وصفية + تأنيث','علمية + تأنيث','علمية + عجمة','وصفية + وزن فعل'],correct:1},
+    {q:'علامة جر «أحمرَ» في «لبستُ ثوبًا أحمرَ»:',options:['كسرة ظاهرة','فتحة نيابة عن الكسرة','فتحة لأنه منصوب','كسرة مقدرة'],correct:1},
+    {q:'«إبراهيم» ممنوع من الصرف لـ:',options:['علمية + تأنيث','علمية + عجمة','وصفية + وزن أفعل','صيغة منتهى الجموع'],correct:1},
+    {q:'متى يُردّ الصرف إلى الممنوع؟',options:['إذا أُضيف أو عُرِّف بأل','إذا كان مفردًا فقط','إذا جُرَّ بحرف جر','لا يُرَدّ إليه أبدًا'],correct:0},
+    {q:'«غضبانَ» ممنوع من الصرف لـ:',options:['علمية + ألف ونون','وصفية + ألف ونون','صيغة منتهى الجموع','علمية + وزن فعل'],correct:1},
+    {q:'«أحمدَ» في «سلَّمتُ على أحمدَ» يُجرّ بـ:',options:['كسرة ظاهرة','فتحة نيابة عن الكسرة','كسرة مقدرة','ياء'],correct:1},
+    {q:'أي الأسماء مصروف (غير ممنوع)؟',options:['مساجد','فاطمة','رجل','أحمر'],correct:2},
+    {q:'«بَعلبَكَّ» ممنوع لـ:',options:['علمية + تركيب مزجي','وصفية + عجمة','علمية + تأنيث','صيغة منتهى الجموع'],correct:0},
+    {q:'في «مررتُ بالمساجدِ» — يُجرّ بالكسرة لأن:',options:['ليس ممنوعًا','دخلت عليه أل فرُدَّ إليه الصرف','الجار يُعيد الصرف دائمًا','خطأ بل يُجرّ بالفتحة'],correct:1}
+  ];
+  buildQuiz('quiz5',q5);
+  const c5=document.getElementById('checkQuiz5');if(c5)c5.addEventListener('click',()=>checkQuiz(q5,'quiz5','quiz5Feedback'));
+
+  // Quiz 6 — التوابع
+  const q6=[
+    {q:'«جاءَ الطالبُ المجتهدُ» — نوع «المجتهدُ»:',options:['توكيد','نعت حقيقي','بدل','عطف'],correct:1},
+    {q:'«جاءَ الطالبُ نفسُهُ» — «نفسُهُ» هو:',options:['توكيد لفظي','توكيد معنوي','نعت','بدل'],correct:1},
+    {q:'«مررتُ بأخيكَ خالدٍ» — «خالدٍ» هو:',options:['نعت مجرور','بدل مجرور','عطف بيان مجرور','توكيد مجرور'],correct:2},
+    {q:'«أعجبني محمدٌ خُلُقُهُ» — نوع البدل:',options:['بدل مطابق','بدل بعض من كل','بدل اشتمال','عطف'],correct:2},
+    {q:'أيّ التوابع يستلزم حرف عطف؟',options:['النعت','التوكيد','عطف النسق','عطف البيان'],correct:2},
+    {q:'الفرق بين عطف البيان والنعت:',options:['لا فرق','عطف البيان جامد والنعت مشتق عادةً','عطف البيان يحتاج حرفًا','النعت جامد وعطف البيان مشتق'],correct:1},
+    {q:'«حضر الفريقُ أجمعونَ» — «أجمعونَ» هو:',options:['نعت مرفوع','توكيد معنوي مرفوع','بدل مرفوع','خبر مرفوع'],correct:1},
+    {q:'بدل البعض من الكل يستلزم:',options:['عدم الضمير','ضميرًا يعود على المبدل منه','حرف عطف','أن يسبقه ناصب'],correct:1},
+    {q:'التوكيد اللفظي هو:',options:['تكرار المعنى بلفظ مختلف','تكرار نفس اللفظ','استخدام «نفسُه» أو «عينُه»','إضافة وصف جديد'],correct:1},
+    {q:'«جاءَ أخوكَ محمدٌ» — «محمدٌ» هو:',options:['نعت','عطف بيان أو بدل مطابق','توكيد لفظي','مفعول به'],correct:1}
+  ];
+  buildQuiz('quiz6',q6);
+  const c6=document.getElementById('checkQuiz6');if(c6)c6.addEventListener('click',()=>checkQuiz(q6,'quiz6','quiz6Feedback'));
+})();
+</script>
+</body>
+</html>
+
